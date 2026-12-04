@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bebras Boot Camp · 6 Famous Task Types</title>
+<title>Bebras Boot Camp · 7 Famous Task Types</title>
 <style>
-/* Bebras Boot Camp: six interactive task types like the Bebras platform.
+/* Bebras Boot Camp: seven interactive task types like the Bebras platform.
    Each one has a "Learn" walkthrough on a worked example, then levels to try alone. */
 :root { --bg: #F4EFE6; --surface: #FFFFFF; --sunk: #EAE2D3; --ink: #2B1E12; --muted: #6E5B47; --line: #D6C8B2; --teal: #1F7A6D; --good: #13804A; --bad: #C0392B; --star: #E8A317; --red: #D9453B; --blue: #2E6FD8; --mud: #7A5230; --sand: #F3E6CC; --rake: #C9822B; }
 * { box-sizing: border-box; }
@@ -100,6 +100,21 @@ svg.zg { touch-action: none; cursor: crosshair; }
 .pad4 { display: flex; gap: 6px; direction: ltr; flex-wrap: wrap; justify-content: center; align-items: center; }
 .pad4 button.ar { width: 50px; height: 46px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); font-size: 24px; font-weight: 800; box-shadow: 0 3px 0 var(--ink); }
 .sum { font-weight: 800; text-align: center; direction: ltr; }
+/* animal gates */
+.gates { display: flex; flex-direction: column; gap: 6px; align-items: center; width: 100%; }
+.gate { border: 3px solid #6B4423; background: #FFF4D6; border-radius: 12px; padding: 8px 14px; font-weight: 800; font-size: 18px; text-align: center; }
+.gw { border-radius: 6px; padding: 1px 7px; border: 1px solid #0003; }
+.zoo { display: grid; grid-template-columns: repeat(4, 78px); gap: 8px; justify-content: center; }
+.ani { position: relative; height: 84px; border: 3px solid #0002; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; color: var(--ink); }
+.ani .ae { font-size: 38px; line-height: 1; } .ani .ac { font-size: 11px; font-weight: 800; }
+.ani .am { position: absolute; top: -8px; right: -8px; font-size: 18px; }
+.ani.on { border-color: var(--good); box-shadow: 0 0 0 3px var(--good); }
+.ani.off { opacity: .45; }
+.ani.bad { border-color: var(--bad); box-shadow: 0 0 0 3px var(--bad); }
+.ani:disabled { cursor: default; }
+.opts { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 520px; }
+.opt { border: 2px solid var(--ink); background: var(--surface); border-radius: 12px; padding: 10px; font-weight: 700; text-align: start; box-shadow: 0 3px 0 var(--ink); }
+.opt.cur { background: #E5F1EE; outline: 3px solid var(--teal); }
 </style>
 </head>
 <body>
@@ -113,13 +128,13 @@ svg.zg { touch-action: none; cursor: crosshair; }
   "use strict";
   var T = {
     en: { school: "Al Ekhaa International Schools – International Section", teacher: "By Mr. Ahmed · Mawhiba, Elementary Stage", lang: "عربي",
-      title: "🦫 Bebras Boot Camp", sub: "6 famous Bebras task types, like the ones on the real test platform. For each one: first <b>Learn</b> the trick on a solved example, then <b>try it yourself</b> (★ → ★★★).",
+      title: "🦫 Bebras Boot Camp", sub: "7 famous Bebras task types, like the ones on the real test platform. For each one: first <b>Learn</b> the trick on a solved example, then <b>try it yourself</b> (★ → ★★★).",
       tip: "Test tips: start each task with ★ (easy) and go up. Read the mission carefully. If you are stuck, move on and come back later.",
       learn: "1 · Learn", play: "2 · Your turn", back: "← All tasks", prev: "◀ Back", next: "Next ▶", go: "Now you try ▶", check: "Check ✓", hint: "💡 Hint", reset: "↺ Reset",
       lvl: "Level", nextLv: "Next level ▶", allDone: "🏆 You solved all 3 levels of this task!", learned: "Learned", foot: "Bebras practice · Mr. Ahmed · Mawhiba 2026–27",
       undo: "↶ Undo", clear: "Clear", garden: "Garden", target: "Target", spin: "Spin ▶", result: "Result", run: "Run ▶", addB: "Add block ➕", newB: "New block:", times: "times", blocks: "Blocks", empty: "(empty)" },
     ar: { school: "مدارس الإخاء – القسم الدولي", teacher: "إعداد أ. أحمد · موهبة، المرحلة الابتدائية", lang: "English",
-      title: "🦫 معسكر بيبراس", sub: "6 من أشهر أنواع مهام بيبراس، زي اللي على منصة الاختبار الحقيقية. في كل مهمة: <b>اتعلّم</b> الفكرة على مثال محلول، وبعدين <b>جرّب بنفسك</b> (★ ← ★★★).",
+      title: "🦫 معسكر بيبراس", sub: "7 من أشهر أنواع مهام بيبراس، زي اللي على منصة الاختبار الحقيقية. في كل مهمة: <b>اتعلّم</b> الفكرة على مثال محلول، وبعدين <b>جرّب بنفسك</b> (★ ← ★★★).",
       tip: "نصايح للاختبار: ابدأ كل مهمة بـ ★ (السهلة) وبعدين اطلع. اقرأ المطلوب كويس. لو وقفت، روح للمهمة اللي بعدها وارجع بعدين.",
       learn: "١ · اتعلّم", play: "٢ · دورك", back: "→ كل المهام", prev: "رجوع ▶", next: "◀ التالي", go: "◀ جرّب إنت", check: "تحقّق ✓", hint: "💡 تلميح", reset: "↺ من الأول",
       lvl: "مستوى", nextLv: "◀ المستوى اللي بعده", allDone: "🏆 حليت المستويات الثلاثة للمهمة دي!", learned: "اتعلّمت", foot: "تدريب بيبراس · أ. أحمد · موهبة 2026–27",
@@ -609,13 +624,90 @@ svg.zg { touch-action: none; cursor: crosshair; }
     }
   };
 
-  var P = [ZEN, SHEEP, BELLS, PIX, DRONE, DIST];
+  /* ================= 7. ANIMAL GATE ================= */
+  var AN = { E: { em: "🐘", en: "elephant", ar: "فيل" }, L: { em: "🦁", en: "lion", ar: "أسد" }, M: { em: "🐒", en: "monkey", ar: "قرد" }, G: { em: "🦒", en: "giraffe", ar: "زرافة" } };
+  var COL = { red: { h: "#F28B82", en: "RED", ar: "أحمر" }, blue: { h: "#8AB4F8", en: "BLUE", ar: "أزرق" }, green: { h: "#81C995", en: "GREEN", ar: "أخضر" }, yellow: { h: "#FDD663", en: "YELLOW", ar: "أصفر" } };
+  function A(s) { return s.split(" ").map(function (x) { var p = x.split(":"); return { c: p[0], a: p[1] }; }); }
+  function isC(c) { return { f: function (x) { return x.c === c; }, en: '<span class="gw" style="background:' + COL[c].h + '">' + COL[c].en + "</span>", ar: '<span class="gw" style="background:' + COL[c].h + '">' + COL[c].ar + "</span>" }; }
+  function isA(a) { return { f: function (x) { return x.a === a; }, en: AN[a].em + " " + AN[a].en.toUpperCase(), ar: AN[a].em + " " + AN[a].ar }; }
+  function AND(p, q) { return { f: function (x) { return p.f(x) && q.f(x); }, en: p.en + " <b>AND</b> " + q.en, ar: p.ar + " <b>و</b> " + q.ar }; }
+  function OR(p, q) { return { f: function (x) { return p.f(x) || q.f(x); }, en: p.en + " <b>OR</b> " + q.en, ar: p.ar + " <b>أو</b> " + q.ar }; }
+  function NOT(p) { return { f: function (x) { return !p.f(x); }, en: "<b>NOT</b> " + p.en, ar: "<b>ليس</b> " + p.ar }; }
+  function PAR(p) { return { f: p.f, en: "( " + p.en + " )", ar: "( " + p.ar + " )" }; }
+  function passAll(lv, gates) { return lv.animals.map(function (x) { return gates.every(function (g) { return g.f(x); }); }); }
+  var GATE = {
+    icon: "🐘", title: { en: "Animal Gates", ar: "بوابات الحيوانات" },
+    idea: { en: "Big idea: logic. AND = both must be true, OR = at least one, NOT = the opposite.", ar: "الفكرة: المنطق. و = لازم الاتنين صح، أو = واحد على الأقل، ليس = العكس." },
+    task: { en: "Tap every animal that will pass through ALL the gates. Then press Check.", ar: "دوس على كل حيوان هيعدّي من كل البوابات. وبعدين دوس تحقّق." },
+    task3: { en: "Look at the animals: ✅ passed and ❌ were stopped. Which rule is written on the gate?", ar: "بص على الحيوانات: ✅ عدّوا و❌ اتمنعوا. أنهي قاعدة مكتوبة على البوابة؟" },
+    levels: [
+      { stars: 1, animals: A("blue:E red:E blue:L green:M green:L yellow:G blue:G red:M"), gates: [OR(isC("green"), isA("L"))],
+        hint: { en: "OR: the animal passes if it is green, OR if it is a lion, OR both. Check each animal one by one.", ar: "أو: الحيوان يعدّي لو أخضر، أو لو أسد، أو الاتنين. راجع كل حيوان لوحده." } },
+      { stars: 2, animals: A("red:E blue:E yellow:E blue:M red:M green:L yellow:G blue:L green:M"), gates: [NOT(isC("red")), OR(isA("E"), isA("M"))],
+        hint: { en: "First remove every animal stopped by Gate 1. Then check the others with Gate 2.", ar: "الأول شيل كل حيوان البوابة 1 منعته. وبعدين راجع الباقي على البوابة 2." } },
+      { stars: 3, mode: "choose", animals: A("blue:E green:E red:E blue:L green:L blue:M yellow:G green:G"),
+        answer: AND(PAR(OR(isC("blue"), isC("green"))), NOT(isA("L"))),
+        options: [OR(isC("blue"), isC("green")), AND(PAR(OR(isC("blue"), isC("green"))), NOT(isA("L"))), AND(NOT(isC("red")), NOT(isA("L"))), AND(isC("blue"), NOT(isA("L")))],
+        hint: { en: "Test each rule on EVERY animal. One wrong animal means the rule is wrong. Look at the lions and the yellow giraffe!", ar: "جرّب كل قاعدة على كل الحيوانات. لو حيوان واحد طلع غلط تبقى القاعدة غلط. بص على الأسود والزرافة الصفرا!" } }
+    ],
+    demo: { animals: A("blue:E red:E blue:L green:E red:L blue:M") },
+    learn: [
+      { en: "Each gate has a rule. Only animals that match the rule can pass. Rule: <b>BLUE AND ELEPHANT</b> → the animal must be blue <b>and</b> an elephant. Only 1 passes ✓.", ar: "كل بوابة عليها قاعدة. الحيوانات اللي بتطابق القاعدة بس هي اللي تعدّي. القاعدة: <b>أزرق و فيل</b> ← لازم يكون أزرق <b>و</b> فيل. واحد بس عدّى ✓.", st: function () { return { show: [AND(isC("blue"), isA("E"))] }; } },
+      { en: "<b>OR</b> is easier to pass: <b>BLUE OR ELEPHANT</b> → every blue animal AND every elephant passes (5 animals).", ar: "<b>أو</b> أسهل في العبور: <b>أزرق أو فيل</b> ← كل حيوان أزرق وكل فيل يعدّي (5 حيوانات).", st: function () { return { show: [OR(isC("blue"), isA("E"))] }; } },
+      { en: "<b>NOT</b> means the opposite: <b>NOT RED</b> → every animal that is not red passes.", ar: "<b>ليس</b> معناها العكس: <b>ليس أحمر</b> ← كل حيوان مش أحمر يعدّي.", st: function () { return { show: [NOT(isC("red"))] }; } },
+      { en: "Two gates in a row: an animal must pass Gate 1 <b>and then</b> Gate 2. NOT RED, then ELEPHANT → only 2 pass.", ar: "بوابتين ورا بعض: الحيوان لازم يعدّي البوابة 1 <b>وبعدين</b> البوابة 2. ليس أحمر، وبعدين فيل ← اتنين بس عدّوا.", st: function () { return { show: [NOT(isC("red")), isA("E")] }; } },
+      { en: "Test tip: never guess! Take the animals <b>one by one</b> and check each part of the rule.", ar: "نصيحة للاختبار: ما تخمّنش! خد الحيوانات <b>واحد واحد</b> وراجع كل جزء من القاعدة.", st: null }
+    ],
+    make: function (lv) { return lv.mode === "choose" ? { choice: null } : { sel: lv.animals.map(function () { return false; }) }; },
+    check: function (lv, st) {
+      if (lv.mode === "choose") {
+        if (st.choice == null) return { ok: false, en: "Choose one rule first.", ar: "اختار قاعدة الأول." };
+        var want = passAll(lv, [lv.answer]), got = passAll(lv, [lv.options[st.choice]]), wr = 0;
+        want.forEach(function (v, i) { if (v !== got[i]) wr++; });
+        st.picked = st.choice;
+        if (!wr) return { ok: true, en: "Correct! This rule lets exactly the ✅ animals through.", ar: "صح! القاعدة دي بتعدّي الحيوانات اللي عليها ✅ بالظبط." };
+        return { ok: false, en: "With this rule, " + wr + " animal(s) would get a different result. Try another rule.", ar: "بالقاعدة دي، " + wr + " حيوان هيطلع له نتيجة مختلفة. جرّب قاعدة تانية." };
+      }
+      var ok = passAll(lv, lv.gates), bad = 0;
+      st.bad = ok.map(function (v, i) { var b = v !== st.sel[i]; if (b) bad++; return b; });
+      if (!bad) return { ok: true, en: "Correct! Exactly the right animals pass. 🎉", ar: "صح! الحيوانات الصح بالظبط هي اللي عدّت. 🎉" };
+      return { ok: false, en: bad + " animal(s) are wrong (red border). Check them again with each gate.", ar: "فيه " + bad + " حيوان غلط (الإطار الأحمر). راجعهم تاني على كل بوابة." };
+    },
+    draw: function (box, lv, st, ctx) {
+      var gates = ctx.ro ? st.show : lv.gates, choose = !ctx.ro && lv.mode === "choose";
+      var res = choose ? passAll(lv, [lv.answer]) : ctx.ro ? passAll(lv, gates) : null;
+      var gw = el("div", "gates");
+      if (choose) gw.appendChild(el("div", "gate", "🚪 " + (S.lang === "ar" ? "البوابة: ؟" : "Gate: ?")));
+      else gates.forEach(function (g, i) { gw.appendChild(el("div", "gate", "🚪 " + (gates.length > 1 ? (S.lang === "ar" ? "بوابة " : "Gate ") + (i + 1) + ": " : "") + L(g))); });
+      box.appendChild(gw);
+      var g = el("div", "zoo");
+      lv.animals.forEach(function (x, i) {
+        var on = res ? res[i] : st.sel[i];
+        var b = btn("ani" + (on ? " on" : "") + (st.bad && st.bad[i] ? " bad" : "") + (res && !on ? " off" : ""), '<span class="ae">' + AN[x.a].em + '</span><span class="ac">' + COL[x.c][S.lang] + "</span>" + (res ? '<span class="am">' + (on ? "✅" : "❌") + "</span>" : on ? '<span class="am">✅</span>' : ""), null);
+        b.style.background = COL[x.c].h; b.id = "ani" + i;
+        if (ctx.ro || choose) b.disabled = true;
+        else b.onclick = function () { st.sel[i] = !st.sel[i]; st.bad = null; ctx.changed(); };
+        g.appendChild(b);
+      });
+      box.appendChild(g);
+      if (!choose) return;
+      var ops = el("div", "opts");
+      lv.options.forEach(function (o, i) {
+        var b = btn("opt" + (st.choice === i ? " cur" : ""), (S.lang === "ar" ? "أبجد"[i] : String.fromCharCode(65 + i)) + ") " + L(o), function () { st.choice = i; ctx.changed(); });
+        b.id = "opt" + i; ops.appendChild(b);
+      });
+      box.appendChild(ops);
+    }
+  };
+
+  var P = [ZEN, SHEEP, BELLS, PIX, DRONE, DIST, GATE];
 
   /* ================= APP ================= */
   var view = document.getElementById("view");
   function key() { return S.pid + "_" + S.lv; }
   function curState() { var p = P[S.pid]; if (!S.st[key()]) S.st[key()] = p.make(p.levels[S.lv]); return S.st[key()]; }
   function taskText(p, lv) {
+    if (p === GATE && lv.mode === "choose") return L(GATE.task3);
     if (p === PIX && lv.mode === "encode") return L(PIX.task3);
     if (p === DIST && lv.goal === "max") return L(DIST.taskMax);
     return fmt(L(p.task), { k: lv.k, max: lv.maxB });
