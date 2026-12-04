@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bebras Boot Camp · 6 Famous Task Types</title>
+<style>
+/* Bebras Boot Camp: six interactive task types like the Bebras platform.
+   Each one has a "Learn" walkthrough on a worked example, then levels to try alone. */
+:root { --bg: #F4EFE6; --surface: #FFFFFF; --sunk: #EAE2D3; --ink: #2B1E12; --muted: #6E5B47; --line: #D6C8B2; --teal: #1F7A6D; --good: #13804A; --bad: #C0392B; --star: #E8A317; --red: #D9453B; --blue: #2E6FD8; --mud: #7A5230; --sand: #F3E6CC; --rake: #C9822B; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Tahoma, Arial, sans-serif; font-size: 17px; }
+.app { max-width: 820px; margin: 0 auto; padding: 14px 14px 30px; display: flex; flex-direction: column; gap: 12px; }
+.top { display: flex; align-items: center; gap: 12px; }
+.top img { width: 66px; background: #fff; border-radius: 10px; padding: 4px; border: 1px solid var(--line); }
+.top .who { flex: 1; } .top b { display: block; font-size: 16px; } .top span { font-size: 13px; color: var(--muted); }
+button { font: inherit; color: inherit; cursor: pointer; }
+.lang { border: 2px solid var(--ink); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+.panel { background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; padding: 16px; box-shadow: 0 5px 0 var(--ink); display: flex; flex-direction: column; gap: 12px; }
+h1 { margin: 0; font-size: 28px; } h2 { margin: 0; font-size: 24px; }
+.sub { color: var(--muted); margin: 0; line-height: 1.5; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.card { text-align: start; border: 2px solid var(--ink); background: var(--surface); border-radius: 14px; padding: 12px; box-shadow: 0 4px 0 var(--ink); display: flex; flex-direction: column; gap: 4px; }
+.card .ic { font-size: 34px; } .card b { font-size: 20px; } .card span { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.card .pr { color: var(--ink); font-weight: 700; }
+.pr .s { color: var(--star); }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back { border: 2px solid var(--ink); background: var(--surface); border-radius: 10px; padding: 6px 12px; font-weight: 700; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { border: 2px solid var(--ink); background: var(--surface); border-radius: 10px; padding: 7px 12px; font-weight: 700; }
+.tab .s { color: var(--star); }
+.tab.cur { background: var(--ink); color: var(--bg); }
+.tab.ok::after { content: " ✓"; color: var(--good); font-weight: 800; }
+.idea { background: #E5F1EE; border-radius: 10px; padding: 8px 12px; font-weight: 700; color: var(--teal); }
+.stepbox { background: var(--sunk); border-radius: 12px; padding: 12px 14px; line-height: 1.6; font-size: 18px; min-height: 60px; }
+.stepbox .n { direction: ltr; unicode-bidi: isolate; display: inline-block; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 0 8px; margin-inline-end: 6px; font-weight: 800; }
+.task { font-weight: 700; line-height: 1.5; }
+.row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.btn { background: var(--teal); color: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 9px 18px; font-weight: 800; font-size: 18px; box-shadow: 0 4px 0 var(--ink); }
+.btn.alt { background: var(--surface); color: var(--ink); }
+.btn.sm { padding: 6px 12px; font-size: 16px; box-shadow: 0 3px 0 var(--ink); }
+.btn:disabled { opacity: .45; cursor: default; }
+.msg { text-align: center; font-weight: 800; border-radius: 10px; padding: 10px; line-height: 1.5; }
+.msg.ok { background: #E3F4EA; color: var(--good); } .msg.no { background: #FBE7E4; color: var(--bad); } .msg.hint { background: #FFF4D6; color: #7A5300; }
+.board { direction: ltr; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.cap { font-weight: 800; text-align: center; color: var(--muted); font-size: 15px; }
+.foot { text-align: center; font-size: 13px; color: var(--muted); }
+/* zen */
+.zwrap { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.zwrap svg { display: block; border: 2px solid var(--ink); border-radius: 8px; background: var(--sand); }
+svg.zg { touch-action: none; cursor: crosshair; }
+/* sheep */
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 560px; }
+.field { background: #BFE3A5; border: 2px solid #5E8F43; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.field b { font-size: 16px; }
+.sign { display: flex; gap: 2px; background: #C79A5B; border: 2px solid #7A5A2E; padding: 5px; border-radius: 6px; }
+.mk { width: 24px; height: 24px; border-radius: 4px; border: 2px solid #3a2a14; padding: 0; }
+.sign.long .mk { width: 19px; height: 22px; }
+.sheep.long .mk.sm { width: 10px; height: 13px; } .sheep.long .em { font-size: 18px; } .sheep.long { padding: 3px 4px; gap: 2px; }
+.mk.r { background: var(--red); } .mk.b { background: var(--blue); } .mk.m { background: var(--mud); color: #fff; font-weight: 800; font-size: 15px; }
+.mk.sm { width: 15px; height: 15px; border-width: 1px; font-size: 10px; display: inline-grid; place-items: center; }
+.sheep { display: flex; align-items: center; gap: 4px; background: #fff; border-radius: 10px; padding: 3px 7px; border: 1px solid #9bbf83; font-size: 13px; font-weight: 700; }
+.sheep .em { font-size: 24px; }
+.mudbox { width: 100%; max-width: 560px; border: 2px dashed var(--mud); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; background: #FBF5EC; }
+.mudbox .row { gap: 8px; }
+/* bells */
+.wheels { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.wheel { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.wheel svg .bar { cursor: pointer; }
+.nadj { display: flex; gap: 6px; align-items: center; font-weight: 800; }
+.nadj button { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); background: var(--teal); color: #fff; font-weight: 800; padding: 0; }
+.notes { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; max-width: 100%; }
+.nt { width: 26px; height: 30px; border: 2px solid var(--line); border-radius: 6px; display: grid; place-items: center; font-size: 19px; background: #fff; }
+.nt.g { margin-inline-start: 7px; }
+.nt.bad { border-color: var(--bad); background: #FBE7E4; }
+.nt.cur { border-color: var(--star); background: #FFF4D6; }
+.nlab { font-weight: 800; font-size: 14px; color: var(--muted); width: 100%; text-align: center; }
+/* grids (pixels, drone, distances) */
+.grid { display: grid; gap: 3px; }
+.cell { width: 44px; height: 44px; border-radius: 7px; border: 2px solid var(--line); background: #FBF8F2; display: grid; place-items: center; font-size: 24px; position: relative; padding: 0; }
+.px { width: 34px; height: 34px; border-radius: 3px; border: 1px solid #b9ab94; background: #fff; padding: 0; }
+.px.on { background: #1d1d1d; border-color: #1d1d1d; }
+.px.bad { outline: 3px solid var(--bad); outline-offset: -3px; }
+.pxrow { display: flex; gap: 3px; align-items: center; }
+.code { min-width: 120px; text-align: end; font-weight: 800; font-family: Consolas, monospace; font-size: 16px; padding-inline-end: 8px; }
+.code input { width: 120px; font: inherit; font-weight: 800; padding: 4px 6px; border: 2px solid var(--ink); border-radius: 6px; }
+.code input.bad { border-color: var(--bad); background: #FBE7E4; }
+.code input.ok { border-color: var(--good); background: #E3F4EA; }
+.cell.blk { background: #8C857C; border-color: #6c665e; }
+.cell.trail { background: #DCEFF9; }
+.cell.crash { outline: 4px solid var(--bad); outline-offset: -2px; }
+.cell.pad::before { content: "H"; position: absolute; inset: 6px; border-radius: 50%; border: 3px solid var(--teal); color: var(--teal); font-weight: 900; font-size: 18px; display: grid; place-items: center; }
+.cell .bd { position: absolute; top: -6px; right: -6px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; border-radius: 8px; padding: 0 5px; line-height: 1.5; }
+.cell .wv { font-size: 16px; font-weight: 800; color: var(--teal); }
+.cell.road { cursor: pointer; }
+.cell.pick { background: #FFF4D6; border-color: var(--star); }
+.prog { direction: ltr; display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; padding: 6px; border: 2px dashed var(--line); border-radius: 12px; align-items: center; justify-content: center; width: 100%; max-width: 560px; }
+.blkc { border: 2px solid var(--ink); background: var(--sunk); border-radius: 10px; padding: 4px 8px; font-weight: 800; font-size: 18px; }
+.blkc button { border: none; background: none; color: var(--bad); font-weight: 900; padding: 0 0 0 6px; }
+.pad4 { display: flex; gap: 6px; direction: ltr; flex-wrap: wrap; justify-content: center; align-items: center; }
+.pad4 button.ar { width: 50px; height: 46px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); font-size: 24px; font-weight: 800; box-shadow: 0 3px 0 var(--ink); }
+.sum { font-weight: 800; text-align: center; direction: ltr; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><img src="data:image/jpeg;base64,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" alt="Al Ekhaa Private Schools logo"><div class="who"><b id="hS"></b><span id="hT"></span></div><button class="lang" id="langBtn" type="button"></button></div>
+  <main id="view"></main>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var T = {
+    en: { school: "Al Ekhaa International Schools – International Section", teacher: "By Mr. Ahmed · Mawhiba, Elementary Stage", lang: "عربي",
+      title: "🦫 Bebras Boot Camp", sub: "6 famous Bebras task types, like the ones on the real test platform. For each one: first <b>Learn</b> the trick on a solved example, then <b>try it yourself</b> (★ → ★★★).",
+      tip: "Test tips: start each task with ★ (easy) and go up. Read the mission carefully. If you are stuck, move on and come back later.",
+      learn: "1 · Learn", play: "2 · Your turn", back: "← All tasks", prev: "◀ Back", next: "Next ▶", go: "Now you try ▶", check: "Check ✓", hint: "💡 Hint", reset: "↺ Reset",
+      lvl: "Level", nextLv: "Next level ▶", allDone: "🏆 You solved all 3 levels of this task!", learned: "Learned", foot: "Bebras practice · Mr. Ahmed · Mawhiba 2026–27",
+      undo: "↶ Undo", clear: "Clear", garden: "Garden", target: "Target", spin: "Spin ▶", result: "Result", run: "Run ▶", addB: "Add block ➕", newB: "New block:", times: "times", blocks: "Blocks", empty: "(empty)" },
+    ar: { school: "مدارس الإخاء – القسم الدولي", teacher: "إعداد أ. أحمد · موهبة، المرحلة الابتدائية", lang: "English",
+      title: "🦫 معسكر بيبراس", sub: "6 من أشهر أنواع مهام بيبراس، زي اللي على منصة الاختبار الحقيقية. في كل مهمة: <b>اتعلّم</b> الفكرة على مثال محلول، وبعدين <b>جرّب بنفسك</b> (★ ← ★★★).",
+      tip: "نصايح للاختبار: ابدأ كل مهمة بـ ★ (السهلة) وبعدين اطلع. اقرأ المطلوب كويس. لو وقفت، روح للمهمة اللي بعدها وارجع بعدين.",
+      learn: "١ · اتعلّم", play: "٢ · دورك", back: "→ كل المهام", prev: "رجوع ▶", next: "◀ التالي", go: "◀ جرّب إنت", check: "تحقّق ✓", hint: "💡 تلميح", reset: "↺ من الأول",
+      lvl: "مستوى", nextLv: "◀ المستوى اللي بعده", allDone: "🏆 حليت المستويات الثلاثة للمهمة دي!", learned: "اتعلّمت", foot: "تدريب بيبراس · أ. أحمد · موهبة 2026–27",
+      undo: "↶ تراجع", clear: "مسح", garden: "الحديقة", target: "الهدف", spin: "لِف ▶", result: "النتيجة", run: "شغّل ▶", addB: "أضف بلوك ➕", newB: "بلوك جديد:", times: "مرات", blocks: "البلوكات", empty: "(فاضي)" }
+  };
+  var S = { lang: "en", view: "home", pid: 0, mode: "learn", step: 0, lv: 0, st: {}, msg: null, done: {}, learned: {} };
+  try { var sv = JSON.parse(localStorage.getItem("bebrasBootcamp") || "{}"); if (sv.lang) S.lang = sv.lang; if (sv.done) S.done = sv.done; if (sv.learned) S.learned = sv.learned; } catch (e) {}
+  function save() { try { localStorage.setItem("bebrasBootcamp", JSON.stringify({ lang: S.lang, done: S.done, learned: S.learned })); } catch (e) {} }
+  function t(k) { return T[S.lang][k]; }
+  function L(o) { return o ? (o[S.lang] || o.en) : ""; }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function btn(cls, html, fn) { var b = el("button", cls, html); b.type = "button"; b.onclick = fn; return b; }
+  function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
+  function stars(n) { return new Array(n + 1).join("★"); }
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopAll() { timers.forEach(clearTimeout); timers = []; }
+  var ARW = { U: "↑", D: "↓", L: "←", R: "→" }, MV = { U: [-1, 0], D: [1, 0], L: [0, -1], R: [0, 1] };
+
+  /* ================= 1. ZEN GARDEN ================= */
+  function zDir(a, b) { var dr = b[0] - a[0], dc = b[1] - a[1]; return dr === -1 ? "N" : dr === 1 ? "S" : dc === 1 ? "E" : "W"; }
+  function zPieces(path) {
+    var out = []; if (path.length < 2) return out;
+    for (var i = 0; i < path.length; i++) {
+      var e = []; if (i > 0) e.push(zDir(path[i], path[i - 1])); if (i < path.length - 1) e.push(zDir(path[i], path[i + 1]));
+      e.sort(); out.push([path[i][0], path[i][1], e.join("")]);
+    }
+    return out;
+  }
+  function zGrid(R, C, strokes) {
+    var g = []; for (var r = 0; r < R; r++) { g.push([]); for (var c = 0; c < C; c++) g[r].push([]); }
+    strokes.forEach(function (s) { zPieces(s).forEach(function (p) { g[p[0]][p[1]].push(p[2]); }); });
+    return g;
+  }
+  function zVis(stack) { var o = []; for (var i = stack.length - 1; i >= 0; i--) if (o.indexOf(stack[i]) < 0) o.push(stack[i]); return o.join("|"); }
+  function zPiece(r, c, key, s) {
+    var x0 = c * s, y0 = r * s, cx = x0 + s / 2, cy = y0 + s / 2, M = { N: [cx, y0], S: [cx, y0 + s], E: [x0 + s, cy], W: [x0, cy] }, d, cap = "butt";
+    if (key.length === 1) { var p = M[key]; d = "M" + cx + " " + cy + " L" + p[0] + " " + p[1]; cap = "round"; }
+    else {
+      var a = M[key[0]], b = M[key[1]];
+      if (key === "NS" || key === "EW") d = "M" + a[0] + " " + a[1] + " L" + b[0] + " " + b[1];
+      else {
+        var ox = key.indexOf("E") >= 0 ? x0 + s : x0, oy = key.indexOf("N") >= 0 ? y0 : y0 + s;
+        var cr = (a[0] - ox) * (b[1] - oy) - (a[1] - oy) * (b[0] - ox);
+        d = "M" + a[0] + " " + a[1] + " A" + s / 2 + " " + s / 2 + " 0 0 " + (cr > 0 ? 1 : 0) + " " + b[0] + " " + b[1];
+      }
+    }
+    var bands = [["#B8731F", .66], ["#F3E6CC", .52], ["#C9822B", .38], ["#F3E6CC", .24], ["#C9822B", .1]], h = "";
+    bands.forEach(function (bd) { h += '<path d="' + d + '" fill="none" stroke="' + bd[0] + '" stroke-width="' + (bd[1] * s) + '" stroke-linecap="' + cap + '"/>'; });
+    return h;
+  }
+  function zSvgInner(R, C, g, s) {
+    var h = "";
+    for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) h += '<rect x="' + c * s + '" y="' + r * s + '" width="' + s + '" height="' + s + '" fill="none" stroke="#E2D2B2" stroke-width="1"/>';
+    for (r = 0; r < R; r++) for (c = 0; c < C; c++) g[r][c].forEach(function (k) { h += zPiece(r, c, k, s); });
+    return h;
+  }
+  var ZEN = {
+    icon: "🪨", title: { en: "Zen Garden", ar: "حديقة الزِّن" },
+    idea: { en: "Big idea: ORDER of layers. What you draw LAST is on TOP.", ar: "الفكرة: ترتيب الطبقات. اللي بترسمه في الآخر بيكون فوق." },
+    task: { en: "Drag the rake across the garden to draw paths (one drag = one path). Make the garden look exactly like the target.", ar: "اسحب المِشط على الحديقة عشان ترسم مسارات (كل سحبة = مسار واحد). خلّي الحديقة شبه الهدف بالظبط." },
+    levels: [
+      { stars: 1, R: 3, C: 3, sol: [[[0, 0], [0, 1], [0, 2], [1, 2], [1, 1], [1, 0], [2, 0], [2, 1], [2, 2]]],
+        hint: { en: "It is ONE long path. Start at one end and follow it without lifting your finger.", ar: "ده مسار واحد طويل. ابدأ من طرف وامشي عليه من غير ما ترفع صباعك." } },
+      { stars: 2, R: 4, C: 4, sol: [[[1, 0], [1, 1], [1, 2], [1, 3]], [[0, 2], [1, 2], [2, 2], [2, 1], [3, 1]]],
+        hint: { en: "Two paths cross. Find which one is on top at the crossing. Draw the bottom one FIRST, the top one LAST.", ar: "فيه مسارين بيتقاطعوا. شوف مين اللي فوق عند التقاطع. ارسم اللي تحت الأول، واللي فوق في الآخر." } },
+      { stars: 3, R: 4, C: 4, sol: [[[0, 1], [1, 1], [2, 1], [3, 1]], [[2, 0], [2, 1], [2, 2], [2, 3]], [[3, 2], [2, 2], [1, 2], [1, 1], [1, 0]]],
+        hint: { en: "Three paths and three crossings. Find the path that is NEVER on top: draw it first. The path that is ALWAYS on top: draw it last.", ar: "تلات مسارات وتلات تقاطعات. المسار اللي عمره ما بيكون فوق ارسمه الأول. واللي دايمًا فوق ارسمه في الآخر." } }
+    ],
+    demo: { R: 3, C: 3, sol: [[[1, 0], [1, 1], [1, 2]], [[0, 1], [1, 1], [2, 1]]] },
+    learn: [
+      { en: "This is the <b>target</b>. It was made with a rake: each drag draws one path with 3 lines.", ar: "ده <b>الهدف</b>. اتعمل بمِشط: كل سحبة بترسم مسار واحد فيه 3 خطوط.", st: function () { return { strokes: [] }; } },
+      { en: "Look at the middle square: two paths <b>cross</b> there. The vertical path is <b>on top</b>, it covers the horizontal one.", ar: "بص على المربع اللي في النص: فيه مسارين <b>بيتقاطعوا</b>. المسار الرأسي <b>فوق</b> وبيغطي الأفقي.", st: function () { return { strokes: [] }; } },
+      { en: "Rule: the path on top was drawn <b>LAST</b>. So first draw the horizontal path…", ar: "القاعدة: المسار اللي فوق اترسم <b>في الآخر</b>. يبقى ارسم الأفقي الأول…", st: function () { return { strokes: [[[1, 0], [1, 1], [1, 2]]] }; } },
+      { en: "…then draw the vertical path. It goes over the first one. ✓ The garden matches the target!", ar: "…وبعدين ارسم الرأسي. هيعدّي فوق الأول. ✓ الحديقة بقت زي الهدف!", st: function () { return { strokes: [[[1, 0], [1, 1], [1, 2]], [[0, 1], [1, 1], [2, 1]]] }; } },
+      { en: "Wrong order ✗: now the horizontal path is on top, so it does NOT match. In the test, use <b>Undo</b> and change the order.", ar: "ترتيب غلط ✗: كده الأفقي بقى فوق، فمش مطابق. في الاختبار استخدم <b>تراجع</b> وغيّر الترتيب.", st: function () { return { strokes: [[[0, 1], [1, 1], [2, 1]], [[1, 0], [1, 1], [1, 2]]] }; } }
+    ],
+    make: function () { return { strokes: [] }; },
+    check: function (lv, st) {
+      var a = zGrid(lv.R, lv.C, st.strokes), b = zGrid(lv.R, lv.C, lv.sol), bad = 0;
+      for (var r = 0; r < lv.R; r++) for (var c = 0; c < lv.C; c++) if (zVis(a[r][c]) !== zVis(b[r][c])) bad++;
+      if (!bad) return { ok: true, en: "Perfect! The garden matches the target.", ar: "ممتاز! الحديقة مطابقة للهدف." };
+      return { ok: false, en: bad + " square(s) are different from the target. Check the paths, and check which path is on top at each crossing.", ar: "فيه " + bad + " مربع مختلف عن الهدف. راجع المسارات، وراجع مين اللي فوق عند كل تقاطع." };
+    },
+    draw: function (box, lv, st, ctx) {
+      var s = 56, ts = ctx.ro ? 40 : 36, W = lv.C * s, H = lv.R * s;
+      var tg = zGrid(lv.R, lv.C, lv.sol);
+      var w = el("div", "zwrap");
+      var g1 = el("div"); g1.appendChild(el("div", "cap", t("garden")));
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("class", ctx.ro ? "" : "zg"); svg.id = "zg";
+      svg.innerHTML = zSvgInner(lv.R, lv.C, zGrid(lv.R, lv.C, st.strokes), s);
+      g1.appendChild(svg); w.appendChild(g1);
+      var g2 = el("div"); g2.appendChild(el("div", "cap", t("target")));
+      g2.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 ' + W + " " + H + '" width="' + lv.C * ts + '" height="' + lv.R * ts + '">' + zSvgInner(lv.R, lv.C, tg, s) + "</svg>");
+      w.appendChild(g2); box.appendChild(w);
+      if (ctx.ro) return;
+      var path = null;
+      function cellAt(e) {
+        var rc = svg.getBoundingClientRect(), c = Math.floor((e.clientX - rc.left) / rc.width * lv.C), r = Math.floor((e.clientY - rc.top) / rc.height * lv.R);
+        if (r < 0 || c < 0 || r >= lv.R || c >= lv.C) return null; return [r, c];
+      }
+      function live() { svg.innerHTML = zSvgInner(lv.R, lv.C, zGrid(lv.R, lv.C, st.strokes.concat(path ? [path] : [])), s); }
+      svg.addEventListener("pointerdown", function (e) { var c = cellAt(e); if (!c) return; e.preventDefault(); path = [c]; try { svg.setPointerCapture(e.pointerId); } catch (x) {} });
+      svg.addEventListener("pointermove", function (e) {
+        if (!path) return; var c = cellAt(e); if (!c) return;
+        var guard = 0;
+        while (guard++ < 20) {
+          var last = path[path.length - 1]; if (last[0] === c[0] && last[1] === c[1]) break;
+          var prev = path[path.length - 2];
+          var dr = c[0] - last[0], dc = c[1] - last[1], nx = Math.abs(dr) >= Math.abs(dc) ? [last[0] + Math.sign(dr), last[1]] : [last[0], last[1] + Math.sign(dc)];
+          if (prev && prev[0] === nx[0] && prev[1] === nx[1]) path.pop(); else path.push(nx);
+        }
+        live();
+      });
+      function end() { if (!path) return; if (path.length >= 2) st.strokes.push(path); path = null; ctx.changed(); }
+      svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+      var row = el("div", "row");
+      var u = btn("btn alt sm", t("undo"), function () { st.strokes.pop(); ctx.changed(); }); u.id = "zUndo"; u.disabled = !st.strokes.length; row.appendChild(u);
+      var cl = btn("btn alt sm", t("clear"), function () { st.strokes = []; ctx.changed(); }); cl.disabled = !st.strokes.length; row.appendChild(cl);
+      box.appendChild(row);
+    }
+  };
+
+  /* ================= 2. SHEEP ================= */
+  var NAMES = { en: ["Alice", "Brian", "Carl", "Diane"], ar: ["أليس", "براين", "كارل", "ديانا"] };
+  function ham(a, b) { var d = 0; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) d++; return d; }
+  function codesOf(arr) { return arr.map(function (s) { return s.split("").map(Number); }); }
+  function shMarks(code, mud, sm) {
+    return code.map(function (v, i) { var m = mud && mud.indexOf(i) >= 0; return '<span class="mk' + (sm ? " sm" : "") + (m ? " m" : v ? " b" : " r") + '">' + (m ? "?" : "") + "</span>"; }).join("");
+  }
+  function sheepJudge(lv, st) {
+    var C = st.codes, worst = null;
+    for (var i = 0; i < 4; i++) for (var j = i + 1; j < 4; j++) { var d = ham(C[i], C[j]); if (!worst || d < worst.d) worst = { a: i, b: j, d: d }; }
+    return worst;
+  }
+  var SHEEP = {
+    icon: "🐑", title: { en: "Sheep & Mud", ar: "الخرفان والطين" },
+    idea: { en: "Big idea: error-correcting codes. Make codes so DIFFERENT that hidden parts don't matter.", ar: "الفكرة: أكواد تصحيح الأخطاء. خلّي الأكواد مختلفة جدًا لدرجة إن الأجزاء المستخبية ما تفرقش." },
+    task: { en: "Click the boxes on each sign to change the marks (red/blue). The sheep wear the same marks as their field. Mud will hide {k} marks on every sheep, and the computer hides the WORST ones! Every sheep must still be recognized.", ar: "دوس على مربعات كل لافتة عشان تغيّر العلامات (أحمر/أزرق). كل خروف لابس نفس علامات حقله. الطين هيغطّي {k} علامات على كل خروف، والكمبيوتر هيختار أصعب أماكن! لازم كل خروف يتعرف برضه." },
+    levels: [
+      { stars: 1, n: 4, k: 1, hint: { en: "Mud hides 1 mark, so every two signs must be different in at least 2 places.", ar: "الطين بيغطي علامة واحدة، يبقى كل لافتتين لازم يختلفوا في مكانين على الأقل." } },
+      { stars: 2, n: 5, k: 2, hint: { en: "Mud hides 2 marks → every two signs must differ in at least 3 places. Try: Alice all red, Brian = 3 blue on the left…", ar: "الطين بيغطي علامتين ← كل لافتتين لازم يختلفوا في 3 أماكن على الأقل. جرّب: أليس كله أحمر، براين = 3 أزرق على الشمال…" } },
+      { stars: 3, n: 7, k: 3, hint: { en: "Mud hides 3 marks → every two signs must differ in at least 4 places. Check ALL 6 pairs (A-B, A-C, A-D, B-C, B-D, C-D).", ar: "الطين بيغطي 3 علامات ← كل لافتتين لازم يختلفوا في 4 أماكن على الأقل. راجع الـ 6 أزواج كلهم (أ-ب، أ-ج، أ-د، ب-ج، ب-د، ج-د)." } }
+    ],
+    demo: { n: 3, k: 1 },
+    learn: [
+      { en: "Each farmer puts colored marks on his sign, and the same marks on his sheep. Here mud will hide <b>1 mark</b> on each sheep.", ar: "كل مزارع بيحط علامات ملونة على لافتته، ونفس العلامات على خرفانه. هنا الطين هيغطي <b>علامة واحدة</b> على كل خروف.", st: function () { return { codes: codesOf(["000", "000", "000", "000"]) }; } },
+      { en: "Bad idea ✗: Alice = 🟥🟥🟥 and Brian = 🟥🟥🟦 are different in only <b>ONE</b> place. If the mud hides that place, the two sheep look the same!", ar: "فكرة غلط ✗: أليس = <bdi dir=ltr>🟥🟥🟥</bdi> وبراين = <bdi dir=ltr>🟥🟥🟦</bdi> مختلفين في مكان <b>واحد</b> بس. لو الطين غطّى المكان ده، الخروفين هيبقوا شبه بعض!", st: function () { return { codes: codesOf(["000", "001", "011", "111"]), view: { type: "fail", a: 0, b: 1, mud: [2] } }; } },
+      { en: "The rule: if mud hides <b>k</b> marks, every two signs must be different in at least <b>k + 1</b> places. Here k = 1, so at least <b>2</b> places.", ar: "القاعدة: لو الطين بيغطي <b>k</b> علامات، كل لافتتين لازم يختلفوا في <b>k + 1</b> أماكن على الأقل. هنا k = 1، يبقى مكانين على الأقل.", st: function () { return { codes: codesOf(["000", "001", "011", "111"]) }; } },
+      { en: "Good ✓: 🟥🟥🟥, 🟥🟦🟦, 🟦🟥🟦, 🟦🟦🟥. Every pair is different in 2 places. Now the mud can hide ANY one mark and each sheep is still recognized.", ar: "صح ✓: <bdi dir=ltr>🟥🟥🟥</bdi>، <bdi dir=ltr>🟥🟦🟦</bdi>، <bdi dir=ltr>🟦🟥🟦</bdi>، <bdi dir=ltr>🟦🟦🟥</bdi>. كل اتنين مختلفين في مكانين. دلوقتي الطين يغطي أي علامة، وكل خروف برضه بيتعرف.", st: function () { var s = { codes: codesOf(["000", "011", "101", "110"]) }; s.view = { type: "ok", mud: [[0], [1], [2], [0]] }; return s; } },
+      { en: "How to build good signs: start with Alice all red. Then make each new sign different from <b>every</b> sign before it in enough places. Count the differences pair by pair.", ar: "إزاي تعمل لافتات صح: ابدأ بأليس كلها أحمر. وبعدين كل لافتة جديدة خليها مختلفة عن <b>كل</b> اللي قبلها في أماكن كفاية. عدّ الاختلافات زوج زوج.", st: null }
+    ],
+    make: function (lv) { var c = []; for (var i = 0; i < 4; i++) { c.push([]); for (var j = 0; j < lv.n; j++) c[i].push(0); } return { codes: c }; },
+    check: function (lv, st) {
+      var w = sheepJudge(lv, st), k = lv.k, N = NAMES[S.lang];
+      if (w.d <= k) {
+        var mud = []; for (var i = 0; i < lv.n; i++) if (st.codes[w.a][i] !== st.codes[w.b][i]) mud.push(i);
+        for (i = 0; i < lv.n && mud.length < k; i++) if (mud.indexOf(i) < 0) mud.push(i);
+        st.view = { type: "fail", a: w.a, b: w.b, mud: mud };
+        if (w.d === 0) return { ok: false, en: NAMES.en[w.a] + " and " + NAMES.en[w.b] + " have the SAME marks!", ar: N[w.a] + " و" + N[w.b] + " عندهم نفس العلامات بالظبط!" };
+        return { ok: false, en: NAMES.en[w.a] + " and " + NAMES.en[w.b] + " are different in only " + w.d + " place(s). The mud hid them, so their sheep look the same!", ar: N[w.a] + " و" + N[w.b] + " مختلفين في " + w.d + " مكان بس. الطين غطّاهم، فالخرفان بقت شبه بعض!" };
+      }
+      var muds = st.codes.map(function () { var p = []; for (var i = 0; i < lv.n; i++) p.push(i); p.sort(function () { return Math.random() - .5; }); return p.slice(0, k); });
+      st.view = { type: "ok", mud: muds };
+      return { ok: true, en: "Every two signs are different in at least " + (k + 1) + " places. Even with " + k + " marks under mud, every sheep goes home!", ar: "كل لافتتين مختلفين في " + (k + 1) + " أماكن على الأقل. حتى لو " + k + " علامات تحت الطين، كل خروف رجع حقله!" };
+    },
+    draw: function (box, lv, st, ctx) {
+      var N = NAMES[S.lang], f = el("div", "fields");
+      st.codes.forEach(function (code, i) {
+        var d = el("div", "field"); d.appendChild(el("b", "", N[i] + (S.lang === "ar" ? "" : "'s field")));
+        var sg = el("div", "sign" + (code.length >= 6 ? " long" : ""));
+        code.forEach(function (v, j) {
+          var b = btn("mk " + (v ? "b" : "r"), "", ctx.ro ? null : function () { code[j] = 1 - code[j]; st.view = null; ctx.changed(); });
+          b.id = "mk" + i + "_" + j; if (ctx.ro) b.disabled = true; sg.appendChild(b);
+        });
+        d.appendChild(sg);
+        d.appendChild(el("div", "sheep" + (code.length >= 6 ? " long" : ""), '<span class="em">🐑</span>' + shMarks(code, null, true)));
+        f.appendChild(d);
+      });
+      box.appendChild(f);
+      var v = st.view; if (!v) return;
+      var mb = el("div", "mudbox");
+      if (v.type === "fail") {
+        var r = el("div", "row");
+        [v.a, v.b].forEach(function (i) { r.appendChild(el("div", "sheep", '<span class="em">🐑</span>' + shMarks(st.codes[i], v.mud, true) + " → " + N[i] + "?")); });
+        mb.appendChild(r);
+        mb.appendChild(el("div", "cap", S.lang === "ar" ? "بعد الطين: الخروفين شكلهم واحد! ده بتاع مين؟ 🤔" : "After the mud: both sheep look the same! Whose sheep is it? 🤔"));
+      } else {
+        var r2 = el("div", "row");
+        st.codes.forEach(function (code, i) { r2.appendChild(el("div", "sheep", '<span class="em">🐑</span>' + shMarks(code, v.mud[i], true) + " → " + N[i] + " ✓")); });
+        mb.appendChild(r2);
+        mb.appendChild(el("div", "cap", S.lang === "ar" ? "حتى مع الطين، كل خروف بيشبه لافتة واحدة بس ✓" : "Even with mud, each sheep matches only ONE sign ✓"));
+      }
+      box.appendChild(mb);
+    }
+  };
+
+  /* ================= 3. BELLS ================= */
+  function bResult(wheels, len) { var o = []; for (var i = 0; i < len; i++) { var s = 0; wheels.forEach(function (w) { if (w.ext[i % w.n]) s++; }); o.push(s); } return o; }
+  function bTarget(lv) { return bResult(lv.sol.map(function (b) { return { n: b.length, ext: b }; }), lv.len); }
+  function wheelSvg(w, idx, ro, rot) {
+    var cx = 70, cy = 88, h = '<svg width="140" height="150" viewBox="0 0 140 150"><text x="70" y="26" font-size="26" text-anchor="middle">🔔</text>';
+    h += '<g id="wg' + idx + '" style="transition: transform .25s; transform-origin: ' + cx + "px " + cy + "px; transform: rotate(" + (rot || 0) + 'deg)">';
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="40" fill="#A8642E" stroke="#5b3313" stroke-width="3"/>';
+    for (var i = 0; i < w.n; i++) {
+      var a = (i * 360 / w.n - 90) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), len = w.ext[i] ? 60 : 40;
+      h += '<g class="bar" data-i="' + i + '"><line x1="' + (cx + 12 * ca) + '" y1="' + (cy + 12 * sa) + '" x2="' + (cx + 62 * ca) + '" y2="' + (cy + 62 * sa) + '" stroke="transparent" stroke-width="18"/>';
+      h += '<line x1="' + (cx + 12 * ca) + '" y1="' + (cy + 12 * sa) + '" x2="' + (cx + len * ca) + '" y2="' + (cy + len * sa) + '" stroke="' + (w.ext[i] ? "#1d1d1d" : "#d8c3a5") + '" stroke-width="7" stroke-linecap="round"/>';
+      h += '<text x="' + (cx + 27 * ca) + '" y="' + (cy + 27 * sa + 4) + '" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" transform="rotate(0)">' + (i + 1) + "</text></g>";
+    }
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="#E8C9A0" stroke="#5b3313" stroke-width="2"/></g></svg>';
+    return h;
+  }
+  function notesHtml(arr, group, bad, id) {
+    return '<div class="notes" id="' + id + '">' + arr.map(function (v, i) {
+      return '<span class="nt' + (group && i && i % group === 0 ? " g" : "") + (bad && bad[i] ? " bad" : "") + '">' + (v == null ? "" : v === 2 ? "♫" : v === 1 ? "♪" : "") + "</span>";
+    }).join("") + "</div>";
+  }
+  var BELLS = {
+    icon: "🔔", title: { en: "Bells & Wheels", ar: "الأجراس والعجل" },
+    idea: { en: "Big idea: patterns that REPEAT. A wheel with n bars repeats every n notes.", ar: "الفكرة: الأنماط اللي بتتكرر. العجلة اللي فيها n قضبان بتكرر كل n نغمات." },
+    task: { en: "Click the bars to push them OUT (black) or IN. When the wheels turn, every OUT bar rings the bell. Make the result equal to the target, then press Check.", ar: "دوس على القضبان عشان تطلّعها برّه (أسود) أو تدخّلها. لما العجل يلف، كل قضيب برّه بيرن الجرس. خلّي النتيجة زي الهدف، وبعدين دوس تحقّق." },
+    levels: [
+      { stars: 1, len: 18, wheels: [{ n: 6 }], sol: [[1, 0, 0, 1, 1, 0]], hint: { en: "6 bars → the music repeats every 6 notes. Copy the first 6 notes of the target onto bars 1 to 6.", ar: "6 قضبان ← المزيكا بتتكرر كل 6 نغمات. انقل أول 6 نغمات من الهدف على القضبان من 1 لـ 6." } },
+      { stars: 2, len: 24, wheels: [{ n: 3 }, { n: 4 }], sol: [[1, 0, 0], [0, 1, 0, 1]], hint: { en: "♫ means BOTH wheels ring together. Wheel A repeats every 3 notes, wheel B every 4. Start with the notes where only ONE wheel can ring.", ar: "♫ معناها العجلتين رنّوا مع بعض. العجلة الأولى بتتكرر كل 3، والتانية كل 4. ابدأ بالنغمات اللي عجلة واحدة بس ممكن ترنها." } },
+      { stars: 3, len: 24, wheels: [{ n: 2, adj: true }, { n: 2, adj: true }], sol: [[1, 1, 0, 0], [1, 0, 0, 0, 0, 0]], hint: { en: "You choose the number of bars too! Look for where ♫ appears: it repeats every 12 notes. Try wheels with 4 and 6 bars.", ar: "إنت كمان بتختار عدد القضبان! بص فين بيظهر ♫: بيتكرر كل 12 نغمة. جرّب عجلة بـ 4 قضبان وعجلة بـ 6." } }
+    ],
+    demo: { len: 12, wheels: [{ n: 4 }], sol: [[1, 0, 1, 1]] },
+    demo2: { len: 12, wheels: [{ n: 2 }, { n: 3 }], sol: [[1, 0], [0, 1, 0]] },
+    learn: [
+      { en: "At each tick the wheel turns by one bar. If the bar at the top is pushed <b>OUT</b> (black), it hits the bell → ♪. If it is IN → silence.", ar: "كل خطوة العجلة بتلف قضيب واحد. لو القضيب اللي فوق <b>برّه</b> (أسود) بيخبط الجرس ← ♪. لو جوّه ← سكوت.", st: function () { return { wheels: [{ n: 4, ext: [0, 0, 0, 0] }] }; } },
+      { en: "This wheel has <b>4 bars</b>. After 4 ticks it is back at the start, so the music <b>REPEATS every 4 notes</b>. Cut the target into groups of 4.", ar: "العجلة دي فيها <b>4 قضبان</b>. بعد 4 خطوات بترجع لأولها، فالمزيكا <b>بتتكرر كل 4 نغمات</b>. قسّم الهدف مجموعات كل مجموعة 4.", st: function () { return { wheels: [{ n: 4, ext: [0, 0, 0, 0] }], group: 4 }; } },
+      { en: "First group: ♪ _ ♪ ♪. So push out bars <b>1, 3 and 4</b> (bar 1 starts at the top, then go clockwise).", ar: "أول مجموعة: <bdi dir=ltr>♪ _ ♪ ♪</bdi>. يبقى طلّع القضبان <b>1 و3 و4</b> (القضيب 1 بيبدأ فوق، وبعدين مع عقارب الساعة).", st: function () { return { wheels: [{ n: 4, ext: [1, 0, 1, 1] }], group: 4 }; } },
+      { en: "Spin: the result is the same as the target ✓.", ar: "لِف: النتيجة نفس الهدف ✓.", st: function () { return { wheels: [{ n: 4, ext: [1, 0, 1, 1] }], group: 4, shown: true }; } },
+      { en: "<b>Two wheels:</b> each one rings its own bell. When both ring at the same time you see ♫. Solve each wheel's repeating pattern on its own: here wheel 1 repeats every 2 notes, wheel 2 every 3.", ar: "<b>عجلتين:</b> كل واحدة بترن جرسها. لما الاتنين يرنّوا مع بعض بتشوف ♫. حل نمط كل عجلة لوحده: هنا العجلة الأولى بتتكرر كل 2، والتانية كل 3.", lv: "demo2", st: function () { return { wheels: [{ n: 2, ext: [1, 0] }, { n: 3, ext: [0, 1, 0] }], shown: true }; } }
+    ],
+    make: function (lv) { return { wheels: lv.wheels.map(function (w) { var e = []; for (var i = 0; i < w.n; i++) e.push(0); return { n: w.n, ext: e }; }) }; },
+    check: function (lv, st) {
+      var res = bResult(st.wheels, lv.len), tg = bTarget(lv), bad = [];
+      res.forEach(function (v, i) { bad.push(v !== tg[i]); });
+      st.shown = true; st.bad = bad;
+      var first = bad.indexOf(true);
+      if (first < 0) return { ok: true, en: "The bells play exactly the target music! 🎵", ar: "الأجراس بتعزف نفس مزيكا الهدف بالظبط! 🎵" };
+      return { ok: false, en: "Note number " + (first + 1) + " is wrong (red boxes). Remember: a wheel with n bars repeats every n notes.", ar: "النغمة رقم " + (first + 1) + " غلط (المربعات الحمرا). افتكر: العجلة اللي فيها n قضبان بتتكرر كل n نغمات." };
+    },
+    draw: function (box, lv, st, ctx) {
+      var ws = el("div", "wheels");
+      st.wheels.forEach(function (w, wi) {
+        var d = el("div", "wheel"); d.innerHTML = wheelSvg(w, wi, ctx.ro, 0);
+        if (!ctx.ro) {
+          d.querySelectorAll(".bar").forEach(function (b) { b.addEventListener("click", function () { var i = +b.getAttribute("data-i"); w.ext[i] = w.ext[i] ? 0 : 1; st.shown = false; st.bad = null; ctx.changed(); }); });
+          if (lv.wheels[wi].adj) {
+            var a = el("div", "nadj");
+            var m = btn("", "−", function () { if (w.n > 2) { w.n--; w.ext = w.ext.slice(0, w.n); st.shown = false; st.bad = null; ctx.changed(); } });
+            var p = btn("", "+", function () { if (w.n < 12) { w.n++; w.ext.push(0); st.shown = false; st.bad = null; ctx.changed(); } });
+            m.id = "nm" + wi; p.id = "np" + wi;
+            a.appendChild(m); a.appendChild(el("span", "", w.n + (S.lang === "ar" ? " قضبان" : " bars"))); a.appendChild(p); d.appendChild(a);
+          }
+        }
+        ws.appendChild(d);
+      });
+      box.appendChild(ws);
+      var res = bResult(st.wheels, lv.len), tg = bTarget(lv), grp = st.group || 0;
+      var rw = el("div"); rw.style.width = "100%";
+      rw.innerHTML = '<div class="nlab">' + t("result") + "</div>" + notesHtml(st.shown ? res : res.map(function () { return null; }), grp, st.bad, "resRow") +
+        '<div class="nlab">' + t("target") + "</div>" + notesHtml(tg, grp, null, "tgRow");
+      box.appendChild(rw);
+      if (ctx.ro && !st.shown) return;
+      if (ctx.ro) return;
+      var sp = btn("btn alt sm", t("spin"), function () {
+        stopAll(); sp.disabled = true; st.bad = null;
+        var cells = document.querySelectorAll("#resRow .nt");
+        cells.forEach(function (c) { c.textContent = ""; c.className = "nt"; });
+        res.forEach(function (v, i) {
+          later(function () {
+            st.wheels.forEach(function (w, wi) { var g = document.getElementById("wg" + wi); if (g) g.style.transform = "rotate(" + (-(i + 1) * 360 / w.n) + "deg)"; });
+            cells[i].textContent = v === 2 ? "♫" : v === 1 ? "♪" : ""; cells[i].className = "nt" + (v !== tg[i] ? " bad" : " cur");
+            if (i === res.length - 1) { st.shown = true; sp.disabled = false; }
+          }, 320 * (i + 1));
+        });
+      });
+      sp.id = "spinBtn"; var r = el("div", "row"); r.appendChild(sp); box.appendChild(r);
+    }
+  };
+
+  /* ================= 4. PIXELS ================= */
+  function runs(row) { var o = [], cur = "0", n = 0; for (var i = 0; i < row.length; i++) { if (row[i] === cur) n++; else { o.push(n); cur = row[i]; n = 1; } } o.push(n); return o; }
+  function decodeRuns(nums, w) { var s = "", col = "0"; nums.forEach(function (n) { for (var i = 0; i < n; i++) s += col; col = col === "0" ? "1" : "0"; }); return s.length === w ? s : null; }
+  var PIX = {
+    icon: "🖼️", title: { en: "Pixels", ar: "البكسلات" },
+    idea: { en: "Big idea: compression. Save a picture with COUNTS instead of every pixel.", ar: "الفكرة: الضغط. نحفظ الصورة بالأعداد بدل كل بكسل." },
+    levels: [
+      { stars: 1, mode: "decode", img: ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"], hint: { en: "Each row: first number = WHITE squares, next = BLACK, next = WHITE… The numbers add up to 7.", ar: "كل صف: أول رقم = مربعات بيضا، اللي بعده = سودا، اللي بعده = بيضا… الأرقام مجموعها 7." } },
+      { stars: 2, mode: "decode", img: ["00011000", "00111100", "01111110", "11111111", "01000010", "01011010", "01011010", "01111110"], hint: { en: "A row that starts with 0 begins with BLACK (0 white squares first).", ar: "الصف اللي بيبدأ بصفر بيبتدي بالأسود (صفر مربعات بيضا في الأول)." } },
+      { stars: 3, mode: "encode", img: ["001100", "011110", "110011", "100001", "001100"], hint: { en: "Now YOU write the code. Count white first. If the row starts with black, write 0 first. Example: 2,2,2", ar: "دلوقتي إنت اللي تكتب الكود. عدّ الأبيض الأول. لو الصف بيبدأ بأسود، اكتب 0 الأول. مثال: 2,2,2" } }
+    ],
+    task: { en: "Each row has a code. Click squares to paint the picture the code describes.", ar: "كل صف ليه كود. دوس على المربعات عشان ترسم الصورة اللي الكود بيوصفها." },
+    task3: { en: "Look at the picture and write the code for each row (numbers with commas). Remember: start with WHITE.", ar: "بص على الصورة واكتب كود كل صف (أرقام بينها فواصل). افتكر: ابدأ بالأبيض." },
+    demo: { mode: "decode", img: ["001100", "011110", "111111", "010010"] },
+    learn: [
+      { en: "A computer picture is made of <b>pixels</b>: small squares, white or black.", ar: "صورة الكمبيوتر معمولة من <b>بكسلات</b>: مربعات صغيرة، بيضا أو سودا.", st: function () { return { g: ["001100", "011110", "111111", "010010"] }; } },
+      { en: "Instead of saving every pixel, the computer saves <b>counts</b>: how many white, then how many black, then white again… The first number is always <b>WHITE</b>.", ar: "بدل ما الكمبيوتر يحفظ كل بكسل، بيحفظ <b>أعداد</b>: كام أبيض، وبعدين كام أسود، وبعدين أبيض تاني… أول رقم دايمًا <b>أبيض</b>.", st: function () { return { g: ["000000", "000000", "000000", "000000"] }; } },
+      { en: "Row 1 = <b>2, 2, 2</b> → 2 white, 2 black, 2 white.", ar: "الصف 1 = <b><bdi dir=ltr>2, 2, 2</bdi></b> ← 2 أبيض، 2 أسود، 2 أبيض.", st: function () { return { g: ["001100", "000000", "000000", "000000"] }; } },
+      { en: "Row 3 = <b>0, 6</b> → 0 white (the row starts with black!), then 6 black.", ar: "الصف 3 = <b><bdi dir=ltr>0, 6</bdi></b> ← صفر أبيض (الصف بيبدأ بأسود!)، وبعدين 6 أسود.", st: function () { return { g: ["001100", "011110", "111111", "000000"] }; } },
+      { en: "Row 4 = 1, 1, 2, 1, 1 → done ✓. Tip: the numbers in a row always add up to the width (here 6).", ar: "الصف 4 = <bdi dir=ltr>1, 1, 2, 1, 1</bdi> ← خلصت ✓. نصيحة: أرقام كل صف مجموعها دايمًا يساوي العرض (هنا 6).", st: function () { return { g: ["001100", "011110", "111111", "010010"] }; } }
+    ],
+    make: function (lv) { var w = lv.img[0].length; return lv.mode === "decode" ? { g: lv.img.map(function () { return new Array(w + 1).join("0"); }) } : { inp: lv.img.map(function () { return ""; }) }; },
+    check: function (lv, st) {
+      var w = lv.img[0].length, bad = 0, rows = [];
+      if (lv.mode === "decode") {
+        st.bad = lv.img.map(function (row, r) { return row.split("").map(function (v, c) { var b = st.g[r][c] !== v; if (b) bad++; return b; }); });
+        if (!bad) return { ok: true, en: "Correct picture! You decoded it like a computer. 🖥️", ar: "الصورة صح! فكّيت الكود زي الكمبيوتر بالظبط. 🖥️" };
+        return { ok: false, en: bad + " square(s) are wrong (red). Count again: white first!", ar: "فيه " + bad + " مربع غلط (الأحمر). عدّ تاني: الأبيض الأول!" };
+      }
+      st.rowOk = lv.img.map(function (row, r) { var nums = (st.inp[r].match(/\d+/g) || []).map(Number); var ok = nums.length > 0 && decodeRuns(nums, w) === row; if (!ok) rows.push(r + 1); return ok; });
+      if (!rows.length) return { ok: true, en: "All codes are correct! You compressed the picture. 🗜️", ar: "كل الأكواد صح! إنت ضغطت الصورة. 🗜️" };
+      return { ok: false, en: "Check row(s): " + rows.join(", ") + ". Start with the number of WHITE squares (0 if black comes first).", ar: "راجع الصف: " + rows.join("، ") + ". ابدأ بعدد المربعات البيضا (صفر لو الأسود جه الأول)." };
+    },
+    draw: function (box, lv, st, ctx) {
+      var w = lv.img[0].length, wrap = el("div"); wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "3px";
+      lv.img.forEach(function (row, r) {
+        var line = el("div", "pxrow");
+        var cd = el("div", "code");
+        if (lv.mode === "encode") {
+          var inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "numeric"; inp.placeholder = "2,2,2"; inp.value = st.inp[r]; inp.id = "in" + r;
+          if (st.rowOk) inp.className = st.rowOk[r] ? "ok" : "bad";
+          inp.oninput = function () { st.inp[r] = inp.value; inp.className = ""; };
+          if (ctx.ro) inp.disabled = true; cd.appendChild(inp);
+        } else cd.textContent = runs(row).join(", ");
+        line.appendChild(cd);
+        for (var c = 0; c < w; c++) (function (c) {
+          var on = lv.mode === "encode" ? row[c] === "1" : st.g[r][c] === "1";
+          var b = btn("px" + (on ? " on" : "") + (st.bad && st.bad[r][c] ? " bad" : ""), "", null);
+          b.id = "px" + r + "_" + c;
+          if (ctx.ro || lv.mode === "encode") b.disabled = true;
+          else b.onclick = function () { var a = st.g[r].split(""); a[c] = a[c] === "1" ? "0" : "1"; st.g[r] = a.join(""); st.bad = null; ctx.changed(); };
+          line.appendChild(b);
+        })(c);
+        wrap.appendChild(line);
+      });
+      box.appendChild(wrap);
+    }
+  };
+
+  /* ================= 5. DRONE ================= */
+  function dSim(lv, prog) {
+    var p = lv.start.slice(), trail = [p.slice()], crash = null;
+    outer: for (var b = 0; b < prog.length; b++) for (var k = 0; k < prog[b].rep; k++) for (var m = 0; m < prog[b].mv.length; m++) {
+      var d = MV[prog[b].mv[m]]; p = [p[0] + d[0], p[1] + d[1]];
+      if (p[0] < 0 || p[1] < 0 || p[0] >= lv.R || p[1] >= lv.C || has(lv.block, p)) { crash = p; break outer; }
+      trail.push(p.slice());
+    }
+    var got = lv.pk.filter(function (q) { return has(trail, q); }).length;
+    var end = trail[trail.length - 1];
+    return { trail: trail, crash: crash, got: got, end: end, ok: !crash && got === lv.pk.length && end[0] === lv.pad[0] && end[1] === lv.pad[1] };
+  }
+  function has(list, p) { for (var i = 0; i < list.length; i++) if (list[i][0] === p[0] && list[i][1] === p[1]) return true; return false; }
+  function progTxt(prog) { return prog.map(function (b) { return b.rep + " × (" + b.mv.split("").map(function (c) { return ARW[c]; }).join(" ") + ")"; }).join("  ·  "); }
+  var DRONE = {
+    icon: "🚁", title: { en: "Drone Program", ar: "برنامج الدرون" },
+    idea: { en: "Big idea: LOOPS. Find the pattern that repeats and write it once with \"× times\".", ar: "الفكرة: التكرار (Loops). دوّر على النمط اللي بيتكرر واكتبه مرة واحدة مع \"× مرات\"." },
+    task: { en: "Build the program with blocks: choose arrows (max 4) and how many times to repeat them, then Add block. Collect every 📦 and land on H. Do not fly into a storm ⛈️ or off the map. Max blocks: {max}.", ar: "ابني البرنامج بالبلوكات: اختار أسهم (4 بالكتير) وعدد مرات التكرار، وبعدين أضف البلوك. اجمع كل 📦 وانزل على H. ما تطيرش في العاصفة ⛈️ ولا برّه الخريطة. أقصى عدد بلوكات: {max}." },
+    levels: [
+      { stars: 1, R: 6, C: 6, start: [5, 0], pad: [2, 5], pk: [[4, 1], [3, 2], [2, 4]], block: [[5, 2], [5, 3], [5, 4], [5, 5], [4, 4], [0, 0], [1, 2]], maxB: 2, hint: { en: "The first part is a staircase: right, up, right, up… How many times?", ar: "أول جزء سلّم: يمين، فوق، يمين، فوق… كام مرة؟" } },
+      { stars: 2, R: 6, C: 6, start: [0, 0], pad: [4, 5], pk: [[0, 2], [2, 4], [4, 4]], block: [[1, 0], [1, 1], [3, 2], [3, 3], [4, 2], [0, 4], [0, 5], [5, 5]], maxB: 2, hint: { en: "Look: 2 right, 2 down, 2 right, 2 down… One block can hold up to 4 arrows.", ar: "بص: 2 يمين، 2 تحت، 2 يمين، 2 تحت… البلوك الواحد ممكن ياخد لحد 4 أسهم." } },
+      { stars: 3, R: 6, C: 6, start: [5, 0], pad: [4, 3], pk: [[3, 1], [1, 2], [2, 4], [4, 5]], block: [[5, 1], [5, 2], [4, 1], [2, 2], [0, 0], [0, 4], [5, 5], [5, 4]], maxB: 3, hint: { en: "Three parts: up-up-right (twice), then right-down (3 times), then go left to H.", ar: "تلات أجزاء: فوق-فوق-يمين (مرتين)، وبعدين يمين-تحت (3 مرات)، وبعدين شمال لحد H." } }
+    ],
+    demo: { R: 5, C: 5, start: [4, 0], pad: [0, 4], pk: [[3, 1], [2, 2], [1, 3]], block: [[4, 3], [4, 4], [0, 0], [0, 1]], maxB: 1 },
+    learn: [
+      { en: "The drone 🚁 follows arrows. One arrow = one square. It must collect every 📦 and land on <b>H</b>.", ar: "الدرون 🚁 بيمشي ورا الأسهم. كل سهم = مربع واحد. لازم يجمع كل 📦 وينزل على <b>H</b>.", st: function () { return { prog: [] }; } },
+      { en: "The long way: → ↑ → ↑ → ↑ → ↑ (8 arrows). Do you see a pattern that <b>repeats</b>?", ar: "الطريقة الطويلة: <bdi dir=ltr>→ ↑ → ↑ → ↑ → ↑</bdi> (8 أسهم). شايف نمط <b>بيتكرر</b>؟", st: function () { return { prog: [] }; } },
+      { en: "→ ↑ repeats <b>4 times</b>! Write it as ONE block: <b>4 × (→ ↑)</b>.", ar: "<bdi dir=ltr>→ ↑</bdi> بيتكرر <b>4 مرات</b>! اكتبه كبلوك واحد: <b><bdi dir=ltr>4 × (→ ↑)</bdi></b>.", st: function () { return { prog: [{ rep: 4, mv: "RU" }] }; } },
+      { en: "Run it: the drone collects every 📦 and lands on H ✓. The battery allows only a few blocks, so always look for repeating patterns!", ar: "شغّله: الدرون جمع كل 📦 ونزل على H ✓. البطارية بتسمح بعدد بلوكات قليل، فدايمًا دوّر على الأنماط اللي بتتكرر!", st: function (lv) { var s = { prog: [{ rep: 4, mv: "RU" }] }; s.res = dSim(lv, s.prog); return s; } }
+    ],
+    make: function () { return { prog: [], cur: "", rep: 2 }; },
+    check: function (lv, st) {
+      var r = dSim(lv, st.prog); st.res = r;
+      if (!st.prog.length) return { ok: false, en: "Add at least one block first.", ar: "أضف بلوك واحد على الأقل الأول." };
+      if (r.ok) return { ok: true, en: "Mission complete! All packages collected and landed on H. 🚁✓", ar: "المهمة تمت! كل الطرود اتجمعت والدرون نزل على H. 🚁✓" };
+      if (r.crash) return { ok: false, en: "Crash! The drone flew into a storm or off the map (red square).", ar: "اتخبط! الدرون طار في العاصفة أو برّه الخريطة (المربع الأحمر)." };
+      if (r.got < lv.pk.length) return { ok: false, en: "Missed " + (lv.pk.length - r.got) + " package(s). Every 📦 must be collected.", ar: "فاتك " + (lv.pk.length - r.got) + " طرد. لازم تجمع كل 📦." };
+      return { ok: false, en: "All packages collected, but the drone must finish ON the landing pad H.", ar: "جمعت كل الطرود، بس الدرون لازم يقف على H في الآخر." };
+    },
+    draw: function (box, lv, st, ctx) {
+      var res = st.res, pos = st.anim || (res && !res.crash ? res.end : lv.start), trail = st.anim ? st.animTrail : res ? res.trail : [];
+      var g = el("div", "grid"); g.style.gridTemplateColumns = "repeat(" + lv.C + ", 44px)";
+      for (var r = 0; r < lv.R; r++) for (var c = 0; c < lv.C; c++) {
+        var p = [r, c], cls = "cell", txt = "";
+        if (has(lv.block, p)) { cls += " blk"; txt = "⛈️"; }
+        if (has(trail, p)) cls += " trail";
+        if (lv.pad[0] === r && lv.pad[1] === c) cls += " pad";
+        if (has(lv.pk, p)) txt = has(trail, p) ? "✅" : "📦";
+        if (pos[0] === r && pos[1] === c) txt = "🚁";
+        if (res && res.crash && !st.anim && res.crash[0] === r && res.crash[1] === c) cls += " crash";
+        var d = el("div", cls, txt); g.appendChild(d);
+      }
+      box.appendChild(g);
+      var pr = el("div", "prog");
+      if (!st.prog.length) pr.appendChild(el("span", "cap", t("empty")));
+      st.prog.forEach(function (b, i) {
+        var ch = el("span", "blkc", b.rep + " × ( " + b.mv.split("").map(function (c) { return ARW[c]; }).join(" ") + " )");
+        if (!ctx.ro) ch.appendChild(btn("", "✕", function () { st.prog.splice(i, 1); st.res = null; ctx.changed(); }));
+        pr.appendChild(ch);
+      });
+      box.appendChild(el("div", "cap", t("blocks") + ": " + st.prog.length + " / " + lv.maxB));
+      box.appendChild(pr);
+      if (ctx.ro) return;
+      var bl = el("div", "pad4");
+      bl.appendChild(el("b", "", t("newB")));
+      bl.appendChild(el("span", "blkc", st.cur ? st.cur.split("").map(function (c) { return ARW[c]; }).join(" ") : "…"));
+      box.appendChild(bl);
+      var ar = el("div", "pad4");
+      ["U", "R", "D", "L"].forEach(function (k) { var b = btn("ar", ARW[k], function () { if (st.cur.length < 4) { st.cur += k; ctx.changed(); } }); b.id = "a" + k; b.disabled = st.cur.length >= 4; ar.appendChild(b); });
+      var del = btn("ar", "⌫", function () { st.cur = st.cur.slice(0, -1); ctx.changed(); }); del.disabled = !st.cur; ar.appendChild(del);
+      box.appendChild(ar);
+      var rp = el("div", "pad4"), rpn = el("div", "nadj");
+      var m = btn("", "−", function () { if (st.rep > 1) { st.rep--; ctx.changed(); } }); m.id = "repM";
+      var p2 = btn("", "+", function () { if (st.rep < 6) { st.rep++; ctx.changed(); } }); p2.id = "repP";
+      rpn.appendChild(m); rpn.appendChild(el("span", "", "× " + st.rep + " " + t("times"))); rpn.appendChild(p2); rp.appendChild(rpn);
+      var add = btn("btn sm", t("addB"), function () { st.prog.push({ rep: st.rep, mv: st.cur }); st.cur = ""; st.rep = 2; st.res = null; ctx.changed(); });
+      add.id = "addB"; add.disabled = !st.cur || st.prog.length >= lv.maxB; rp.appendChild(add);
+      box.appendChild(rp);
+      var row = el("div", "row");
+      var run = btn("btn alt sm", t("run"), function () {
+        var rr = dSim(lv, st.prog); stopAll(); st.res = null;
+        rr.trail.forEach(function (q, i) { later(function () { st.anim = q; st.animTrail = rr.trail.slice(0, i + 1); ctx.redraw(); }, 260 * i); });
+        later(function () { st.anim = null; st.res = rr; ctx.redraw(); }, 260 * rr.trail.length);
+      });
+      run.id = "runB"; run.disabled = !st.prog.length; row.appendChild(run);
+      box.appendChild(row);
+    }
+  };
+
+  /* ================= 6. DISTANCES ================= */
+  function bfs(map, s) {
+    var R = map.length, C = map[0].length, d = {}, q = [s]; d[s[0] + "," + s[1]] = 0;
+    while (q.length) { var p = q.shift(); ["U", "D", "L", "R"].forEach(function (k) { var n = [p[0] + MV[k][0], p[1] + MV[k][1]], key = n[0] + "," + n[1]; if (n[0] >= 0 && n[1] >= 0 && n[0] < R && n[1] < C && map[n[0]][n[1]] !== "#" && d[key] == null) { d[key] = d[p[0] + "," + p[1]] + 1; q.push(n); } }); }
+    return d;
+  }
+  function houses(map) { var h = []; map.forEach(function (row, r) { for (var c = 0; c < row.length; c++) if (row[c] === "H") h.push([r, c]); }); return h; }
+  function score(map, p, goal) { var d = bfs(map, p), ds = houses(map).map(function (h) { var v = d[h[0] + "," + h[1]]; return v == null ? 99 : v; }); return { ds: ds, v: goal === "sum" ? ds.reduce(function (a, b) { return a + b; }, 0) : Math.max.apply(null, ds) }; }
+  function bestScore(map, goal) { var b = 1e9; map.forEach(function (row, r) { for (var c = 0; c < row.length; c++) if (row[c] === ".") b = Math.min(b, score(map, [r, c], goal).v); }); return b; }
+  var DIST = {
+    icon: "📍", title: { en: "Distances", ar: "المسافات" },
+    idea: { en: "Big idea: shortest paths. Count steps around obstacles, and find the BEST place.", ar: "الفكرة: أقصر طريق. عدّ الخطوات حوالين العوائق، ولاقي أحسن مكان." },
+    levels: [
+      { stars: 1, goal: "sum", map: ["H....", "....H", ".....", ".....", ".H..."], hint: { en: "No buildings here: distance = steps up/down + steps left/right. The best spot is often NOT the middle of the map.", ar: "مفيش مباني هنا: المسافة = خطوات فوق/تحت + خطوات يمين/شمال. أحسن مكان غالبًا مش نص الخريطة." } },
+      { stars: 2, goal: "sum", map: ["...##H", "....H.", ".#..#.", "#..#..", "H...#.", ".#...H"], hint: { en: "Buildings block the way, so walk around them. Try spots near the houses on the right side.", ar: "المباني بتقفل الطريق، فلفّ حواليها. جرّب أماكن قريبة من البيوت اللي على اليمين." } },
+      { stars: 3, goal: "max", map: ["..H....", ".##.##.", "...#..H", "H.#....", "...##..", ".#....#", "....H.."], hint: { en: "Now the goal is different: make the FARTHEST house as close as possible. Look at the biggest number, not the total.", ar: "الهدف هنا مختلف: خلّي أبعد بيت أقرب ما يمكن. بص على أكبر رقم، مش المجموع." } }
+    ],
+    demo: { goal: "sum", map: ["H.#.#", "#.#..", ".....", "H....", ".#.H."] },
+    learn: [
+      { en: "People walk only on roads, not through buildings 🏢. One step = one square (up, down, left, right, never diagonal).", ar: "الناس بتمشي على الطرق بس، مش جوّه المباني 🏢. كل خطوة = مربع واحد (فوق، تحت، يمين، شمال، مفيش قطري).", st: function () { return { pick: null }; } },
+      { en: "To find distances from a house, spread out like a <b>wave</b>: neighbors get 1, their neighbors get 2, and so on.", ar: "عشان تعرف المسافات من بيت، انتشر زي <b>الموجة</b>: الجيران ياخدوا 1، وجيرانهم ياخدوا 2، وهكذا.", st: function () { return { pick: null, wave: [0, 0] }; } },
+      { en: "Put the shop on a spot. Each house shows its distance. Add them: this spot's total is <b>14</b>.", ar: "حط المحل في مكان. كل بيت بيظهر مسافته. اجمعهم: مجموع المكان ده <b>14</b>.", st: function () { return { pick: [2, 4] }; } },
+      { en: "Try other spots. The best spot has the <b>SMALLEST total: 8</b> ✓. It is close to the houses, not in the middle of the map!", ar: "جرّب أماكن تانية. أحسن مكان عنده <b>أصغر مجموع: 8</b> ✓. قريب من البيوت، مش في نص الخريطة!", st: function () { return { pick: [3, 1] }; } },
+      { en: "Careful: some tasks want the <b>FARTHEST house as close as possible</b> (like a fire station 🚒). Always read the goal!", ar: "خلي بالك: فيه مهام عايزة <b>أبعد بيت يكون أقرب ما يمكن</b> (زي المطافي 🚒). اقرأ المطلوب دايمًا!", st: null }
+    ],
+    task: { en: "Tap a road square to put the ice-cream shop 🏪 where the TOTAL walking of all houses is the smallest. Then press Check.", ar: "دوس على مربع طريق عشان تحط محل الآيس كريم 🏪 في المكان اللي مجموع مشي كل البيوت فيه أقل حاجة. وبعدين دوس تحقّق." },
+    taskMax: { en: "Tap a road square to put the fire station 🚒 where the FARTHEST house is as close as possible. Then press Check.", ar: "دوس على مربع طريق عشان تحط المطافي 🚒 في المكان اللي أبعد بيت يكون أقرب ما يمكن. وبعدين دوس تحقّق." },
+    make: function () { return { pick: null }; },
+    check: function (lv, st) {
+      if (!st.pick) return { ok: false, en: "Tap a road square first to place it.", ar: "دوس على مربع طريق الأول عشان تحطه." };
+      var s = score(lv.map, st.pick, lv.goal), b = bestScore(lv.map, lv.goal), w = lv.goal === "sum" ? ["total", "المجموع"] : ["farthest house", "أبعد بيت"];
+      if (s.v === b) return { ok: true, en: "Best spot! The " + w[0] + " is " + s.v + ". No other spot is better.", ar: "أحسن مكان! " + w[1] + " = " + s.v + ". مفيش مكان أحسن منه." };
+      return { ok: false, en: "Here the " + w[0] + " is " + s.v + ". There is a better spot. Keep trying!", ar: "هنا " + w[1] + " = " + s.v + ". فيه مكان أحسن. كمّل جرّب!" };
+    },
+    draw: function (box, lv, st, ctx) {
+      var map = lv.map, R = map.length, C = map[0].length, hs = houses(map);
+      var sc = st.pick ? score(map, st.pick, lv.goal) : null, wave = st.wave ? bfs(map, st.wave) : null;
+      var g = el("div", "grid"); g.style.gridTemplateColumns = "repeat(" + C + ", 44px)";
+      for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) (function (r, c) {
+        var ch = map[r][c], cls = "cell", txt = "";
+        if (ch === "#") { cls += " blk"; txt = "🏢"; }
+        else if (ch === "H") { txt = "🏠"; }
+        else { cls += ctx.ro ? "" : " road"; }
+        if (st.pick && st.pick[0] === r && st.pick[1] === c) { cls += " pick"; txt = lv.goal === "max" ? "🚒" : "🏪"; }
+        var d = el("div", cls, txt);
+        if (wave && ch !== "#") { var v = wave[r + "," + c]; if (ch === "H" && v === 0) d.innerHTML = "🏠"; else if (v != null) d.innerHTML = '<span class="wv">' + v + "</span>"; }
+        if (sc && ch === "H") { var hi = -1; hs.forEach(function (h, i) { if (h[0] === r && h[1] === c) hi = i; }); d.appendChild(el("span", "bd", String(sc.ds[hi]))); }
+        if (!ctx.ro && ch === ".") { d.id = "c" + r + "_" + c; d.onclick = function () { st.pick = [r, c]; ctx.changed(); }; }
+        g.appendChild(d);
+      })(r, c);
+      box.appendChild(g);
+      if (sc) box.appendChild(el("div", "sum", lv.goal === "sum" ? (S.lang === "ar" ? "المجموع = " : "Total = ") + sc.ds.join(" + ") + " = " + sc.v : (S.lang === "ar" ? "أبعد بيت = " : "Farthest house = ") + sc.v));
+    }
+  };
+
+  var P = [ZEN, SHEEP, BELLS, PIX, DRONE, DIST];
+
+  /* ================= APP ================= */
+  var view = document.getElementById("view");
+  function key() { return S.pid + "_" + S.lv; }
+  function curState() { var p = P[S.pid]; if (!S.st[key()]) S.st[key()] = p.make(p.levels[S.lv]); return S.st[key()]; }
+  function taskText(p, lv) {
+    if (p === PIX && lv.mode === "encode") return L(PIX.task3);
+    if (p === DIST && lv.goal === "max") return L(DIST.taskMax);
+    return fmt(L(p.task), { k: lv.k, max: lv.maxB });
+  }
+  function render() {
+    stopAll();
+    document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
+    document.getElementById("hS").textContent = t("school"); document.getElementById("hT").textContent = t("teacher");
+    document.getElementById("langBtn").textContent = t("lang"); document.getElementById("foot").textContent = t("foot");
+    view.innerHTML = "";
+    if (S.view === "home") return home();
+    var p = P[S.pid], pn = el("div", "panel");
+    var hd = el("div", "head"); hd.appendChild(el("h2", "", p.icon + " " + L(p.title)));
+    var bk = btn("back", t("back"), function () { S.view = "home"; S.msg = null; render(); }); bk.id = "backBtn"; hd.appendChild(bk);
+    pn.appendChild(hd);
+    pn.appendChild(el("div", "idea", L(p.idea)));
+    var tabs = el("div", "tabs");
+    var tl = btn("tab" + (S.mode === "learn" ? " cur" : "") + (S.learned[S.pid] ? " ok" : ""), t("learn"), function () { S.mode = "learn"; S.msg = null; render(); }); tl.id = "tabLearn"; tabs.appendChild(tl);
+    p.levels.forEach(function (lv, i) {
+      var b = btn("tab" + (S.mode === "play" && S.lv === i ? " cur" : "") + ((S.done[S.pid] || [])[i] ? " ok" : ""), (i === 0 ? t("play") + " " : "") + '<span class="s">' + stars(lv.stars) + "</span>", function () { S.mode = "play"; S.lv = i; S.msg = null; render(); });
+      b.id = "tabL" + i; tabs.appendChild(b);
+    });
+    pn.appendChild(tabs);
+    if (S.mode === "learn") learnView(p, pn); else playView(p, pn);
+    view.appendChild(pn);
+  }
+  function home() {
+    var pn = el("div", "panel");
+    pn.appendChild(el("h1", "", t("title"))); pn.appendChild(el("p", "sub", t("sub")));
+    var cs = el("div", "cards");
+    P.forEach(function (p, i) {
+      var d = (S.done[i] || []).filter(Boolean).length;
+      var c = btn("card", '<span class="ic">' + p.icon + "</span><b>" + L(p.title) + "</b><span>" + L(p.idea) + '</span><span class="pr">' + (S.learned[i] ? "✓ " + t("learned") + " · " : "") + '<span class="s">' + stars(d) + "</span>" + d + "/3</span>", function () { S.view = "puz"; S.pid = i; S.mode = "learn"; S.step = 0; S.msg = null; render(); });
+      c.id = "card" + i; cs.appendChild(c);
+    });
+    pn.appendChild(cs);
+    pn.appendChild(el("div", "msg hint", t("tip")));
+    view.appendChild(pn);
+  }
+  function learnView(p, pn) {
+    var n = p.learn.length, stp = p.learn[S.step];
+    if (S.step === n - 1 && !S.learned[S.pid]) { S.learned[S.pid] = true; save(); }
+    var sb = el("div", "stepbox"); sb.id = "stepText"; sb.innerHTML = '<span class="n">' + (S.step + 1) + " / " + n + "</span>" + L(stp); pn.appendChild(sb);
+    if (stp.st) {
+      var lv = stp.lv ? p[stp.lv] : p.demo, bx = el("div", "board"); bx.id = "board";
+      p.draw(bx, lv, stp.st(lv), { ro: true, changed: function () {}, redraw: function () {} });
+      pn.appendChild(bx);
+    }
+    var row = el("div", "row");
+    var pv = btn("btn alt", t("prev"), function () { S.step--; render(); }); pv.id = "prevBtn"; pv.disabled = S.step === 0; row.appendChild(pv);
+    if (S.step < n - 1) { var nx = btn("btn", t("next"), function () { S.step++; render(); }); nx.id = "nextBtn"; row.appendChild(nx); }
+    else { var go = btn("btn", t("go"), function () { S.mode = "play"; S.lv = 0; S.msg = null; render(); }); go.id = "goBtn"; row.appendChild(go); }
+    pn.appendChild(row);
+  }
+  function playView(p, pn) {
+    var lv = p.levels[S.lv], st = curState();
+    pn.appendChild(el("div", "task", t("lvl") + " " + stars(lv.stars) + " — " + taskText(p, lv)));
+    var bx = el("div", "board"); bx.id = "board";
+    var ctx = { ro: false, changed: function () { S.msg = null; render(); }, redraw: function () { bx.innerHTML = ""; p.draw(bx, lv, st, ctx); } };
+    p.draw(bx, lv, st, ctx); pn.appendChild(bx);
+    var row = el("div", "row");
+    var ck = btn("btn", t("check"), function () {
+      var r = p.check(lv, st); S.msg = { cls: r.ok ? "ok" : "no", text: L(r) };
+      if (r.ok) { S.done[S.pid] = S.done[S.pid] || [false, false, false]; S.done[S.pid][S.lv] = true; save(); }
+      render();
+    }); ck.id = "checkBtn"; row.appendChild(ck);
+    var hb = btn("btn alt", t("hint"), function () { S.msg = { cls: "hint", text: L(lv.hint) }; render(); }); hb.id = "hintBtn"; row.appendChild(hb);
+    var rs = btn("btn alt", t("reset"), function () { S.st[key()] = p.make(lv); S.msg = null; render(); }); rs.id = "resetBtn"; row.appendChild(rs);
+    pn.appendChild(row);
+    if (S.msg) { var m = el("div", "msg " + S.msg.cls, S.msg.text); m.id = "msg"; pn.appendChild(m); }
+    if (S.msg && S.msg.cls === "ok") {
+      if (S.lv < p.levels.length - 1) { var nr = el("div", "row"), nb = btn("btn", t("nextLv"), function () { S.lv++; S.msg = null; render(); }); nb.id = "nextLvBtn"; nr.appendChild(nb); pn.appendChild(nr); }
+      else if ((S.done[S.pid] || []).every(Boolean)) pn.appendChild(el("div", "msg ok", t("allDone")));
+    }
+  }
+  document.getElementById("langBtn").onclick = function () { S.lang = S.lang === "en" ? "ar" : "en"; save(); render(); };
+  window.__P = P; window.__S = S; window.__render = render;
+  render();
+})();
+</script>
+</body>
+</html>
