@@ -183,7 +183,7 @@ svg .sym { fill: var(--ink); font: 800 22px var(--body); text-anchor: middle; do
       intro: "Practice questions in the style of the Mawhiba Multiple Mental Abilities Test. Choose your level and a test. You will answer 4 sections, with 4 questions and 6 minutes in each section.",
       levelQ: "1. Choose your level", testQ: "2. Choose a test",
       l1: "Level 1", l1s: "Grades 3, 4 and 5", l2: "Level 2", l2s: "Grade 6",
-      tA: "Test A", tAs: "Start with this one", tB: "Test B", tBs: "A second test, a bit different",
+      tA: "Test A", tAs: "Start with this one", tB: "Test B", tBs: "A second test, a bit different", tC: "Test C ✨", tCs: "New: more practice", tD: "Test D ✨", tDs: "New: the last one",
       facts: ["4 sections × 4 questions", "6 minutes for each section", "You can move between questions in a section", "When a section ends, you cannot go back to it"],
       start: "Start", section: "Section", time: "Time", nextSec: "Next section", finishTest: "Finish", sure: "Tap again",
       lastNote: "This is the last question of the section. When you are ready, press the button to move on. You cannot come back to this section.",
@@ -192,7 +192,7 @@ svg .sym { fill: var(--ink); font: 800 22px var(--body); text-anchor: middle; do
       secUp: "Time is up for this section. On to the next one!",
       doneTitle: "Test finished", score: "Your score", bySection: "Your score in each section", timeUsed: "Time used",
       msgHi: "Excellent work! You are ready. Keep practising to stay sharp.", msgMid: "Good work! Look at the answers and see which section needs more practice.", msgLo: "A good start. Read the explanations carefully, then try the other test.",
-      review: "See the answers", other: "Try the other test", again: "Back to start",
+      review: "See the answers", other: "Try the next test", again: "Back to start",
       reviewTitle: "Answers and explanations", all: "All", yourAns: "Your answer", correctAns: "Correct answer", none: "No answer",
       ok: "Correct", no: "Wrong", skip: "Not answered", explanation: "Explanation", backRes: "Back to results",
       disclaimer: "Practice questions written by Mr. Ahmed in the style of the test. They are not official Mawhiba questions.",
@@ -206,7 +206,7 @@ svg .sym { fill: var(--ink); font: 800 22px var(--body); text-anchor: middle; do
       intro: "أسئلة تدريبية على نمط مقياس موهبة للقدرات العقلية المتعددة. اختر مستواك واختر اختبارًا. ستجيب عن 4 أقسام، في كل قسم 4 أسئلة و6 دقائق.",
       levelQ: "1. اختر مستواك", testQ: "2. اختر اختبارًا",
       l1: "المستوى الأول", l1s: "الصفوف 3 و4 و5", l2: "المستوى الثاني", l2s: "الصف السادس",
-      tA: "الاختبار أ", tAs: "ابدأ بهذا", tB: "الاختبار ب", tBs: "اختبار ثانٍ مختلف قليلًا",
+      tA: "الاختبار أ", tAs: "ابدأ بهذا", tB: "الاختبار ب", tBs: "اختبار ثانٍ مختلف قليلًا", tC: "الاختبار ج ✨", tCs: "جديد: تدريب إضافي", tD: "الاختبار د ✨", tDs: "جديد: الاختبار الأخير",
       facts: ["4 أقسام × 4 أسئلة", "6 دقائق لكل قسم", "تستطيع التنقل بين أسئلة القسم", "عندما ينتهي القسم لا يمكنك الرجوع إليه"],
       start: "ابدأ", section: "القسم", time: "الوقت", nextSec: "القسم التالي", finishTest: "إنهاء", sure: "اضغط مرة أخرى",
       lastNote: "هذا آخر سؤال في القسم. عندما تكون جاهزًا اضغط الزر لتنتقل. لا يمكنك الرجوع إلى هذا القسم.",
@@ -215,7 +215,7 @@ svg .sym { fill: var(--ink); font: 800 22px var(--body); text-anchor: middle; do
       secUp: "انتهى وقت هذا القسم. ننتقل إلى القسم التالي!",
       doneTitle: "انتهى الاختبار", score: "نتيجتك", bySection: "نتيجتك في كل قسم", timeUsed: "الوقت المستخدم",
       msgHi: "عمل ممتاز! أنت جاهز. استمر في التدريب لتبقى في أفضل مستوى.", msgMid: "عمل جيد! راجع الإجابات واعرف أي قسم يحتاج إلى تدريب أكثر.", msgLo: "بداية جيدة. اقرأ الشرح بعناية، ثم جرّب الاختبار الآخر.",
-      review: "شاهد الإجابات", other: "جرّب الاختبار الآخر", again: "العودة للبداية",
+      review: "شاهد الإجابات", other: "جرّب الاختبار التالي", again: "العودة للبداية",
       reviewTitle: "الإجابات والشرح", all: "الكل", yourAns: "إجابتك", correctAns: "الإجابة الصحيحة", none: "لا توجد إجابة",
       ok: "صحيحة", no: "خاطئة", skip: "لم تُجب", explanation: "الشرح", backRes: "رجوع للنتيجة",
       disclaimer: "أسئلة تدريبية من إعداد أ. أحمد على نمط الاختبار، وليست أسئلة رسمية من موهبة.",
@@ -510,6 +510,24 @@ svg .sym { fill: var(--ink); font: 800 22px var(--body); text-anchor: middle; do
     return svg(240, 180, o);
   };
 
+  // ------------------------------------------------------------------ figures for Level 2, Tests C and D (Dec 2026)
+  F.isoC = function () { return svg(300, 230, isoCubes([[2, 2, 1], [2, 1, 0], [1, 0, 0]])); };
+  var SH_C = { c: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], b: [0, 0] };
+  F.rotC = function () { return shapeFig(norm(SH_C), 26); };
+  F.latinC = function (lang) {
+    var g = [[["t", 1], ["c", 2], ["s", 3]], [["c", 3], ["s", 1], ["t", 2]], [["s", 2], ["t", 3], null]], s = 74, o = "";
+    g.forEach(function (row, y) { row.forEach(function (c, x) { var ox = 8 + cx_(x, 3, lang) * s, oy = 8 + y * s; o += c ? '<rect class="faint" x="' + ox + '" y="' + oy + '" width="' + s + '" height="' + s + '"/>' + groupCell(c[0], c[1], ox, oy, s) : qBox(ox + 4, oy + 4, s - 8); }); });
+    return svg(238, 238, o);
+  };
+  var SH_D = { c: [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [2, 2]], b: [0, 1] };
+  F.rotD = function () { return shapeFig(norm(SH_D), 26); };
+  F.arrowSeqD = function (lang) {
+    var o = "", st = [[0, "w"], [135, "b"], [270, "w"]];
+    st.forEach(function (a, i) { var x = 8 + cx_(i, 4, lang) * 74; o += '<rect class="faint" x="' + x + '" y="8" width="64" height="64" rx="8"/>' + arrowShape(x + 32, 40, a[0], a[1]); });
+    o += qBox(8 + cx_(3, 4, lang) * 74, 8, 64);
+    return svg(304, 80, o);
+  };
+
   var BANK = {
     L1: {
       A: [
@@ -743,6 +761,116 @@ svg .sym { fill: var(--ink); font: 800 22px var(--body); text-anchor: middle; do
         { s: 3, q: T("Four friends sit on chairs numbered 1 to 4. Saad sits on chair 1. Ali is not on an end chair. Badr's chair number is one more than Ali's. Fahd does not sit next to Saad. Which chair is Fahd on?", "أربعة أصدقاء يجلسون على كراسٍ مرقمة من 1 إلى 4. سعد على الكرسي 1. علي ليس على كرسي في الطرف. رقم كرسي بدر أكبر من رقم كرسي علي بواحد. فهد لا يجلس بجانب سعد. على أي كرسي يجلس فهد؟"),
           o: [T("Chair 1", "الكرسي 1"), T("Chair 2", "الكرسي 2"), T("Chair 3", "الكرسي 3"), T("Chair 4", "الكرسي 4")], a: 3,
           x: T("Ali is on chair 2 or 3. If Ali were on 3, Badr would be on 4 and Fahd on 2, next to Saad. That breaks a rule. So Ali is on 2, Badr on 3, and Fahd on 4.", "علي على الكرسي 2 أو 3. لو كان علي على 3 لكان بدر على 4 وفهد على 2 بجانب سعد، وهذا يخالف الشرط. إذن علي على 2، وبدر على 3، وفهد على 4.") }
+      ],
+      C: [
+        { s: 0, q: T(PAIR.en + "<br>" + bold("AUTHOR : NOVEL"), PAIR.ar + "<br>" + bold("كاتب : رواية")),
+          o: [T("reader : page", "قارئ : صفحة"), T("composer : symphony", "ملحّن : سيمفونية"), T("teacher : class", "معلّم : فصل"), T("actor : stage", "ممثل : مسرح")], a: 1,
+          x: T("An author creates a novel, and a composer creates a symphony. The link is: a person and the thing he creates. A reader reads a page but does not create it.", "الكاتب يؤلّف الرواية، والملحّن يؤلّف السيمفونية. العلاقة هي: الشخص والعمل الذي يبدعه. أما القارئ فيقرأ الصفحة ولا يصنعها.") },
+        { s: 0, q: T(SEQ.en + "<br>" + seqQ("EGG – CATERPILLAR – BUTTERFLY", "SEED – ……… – TREE"), SEQ.ar + "<br>" + seqQ("بيضة – يرقة – فراشة", "بذرة – ……… – شجرة")),
+          o: [T("soil", "تربة"), T("fruit", "ثمرة"), T("seedling", "شتلة"), T("leaf", "ورقة")], a: 2,
+          x: T("The words above the line are stages of growth: egg, then caterpillar, then butterfly. Below the line: seed, then seedling (a young plant), then tree. Soil and leaf are linked to plants, but they are not a stage of growth.", "الكلمات فوق الخط مراحل نمو: بيضة ثم يرقة ثم فراشة. وتحت الخط: بذرة ثم شتلة (نبتة صغيرة) ثم شجرة. التربة والورقة لهما علاقة بالنبات، لكنهما ليستا مرحلة من مراحل النمو.") },
+        { s: 0, p: T("Camels can live for many days without drinking. Many people think the hump is full of water, but it really stores fat. When food is hard to find, the camel's body turns this fat into energy. Camels also lose very little water: their noses catch the wetness in their breath, and they only sweat when their bodies get very hot.",
+            "تستطيع الإبل أن تعيش أيامًا كثيرة دون أن تشرب. يظن كثير من الناس أن السنام مملوء بالماء، لكنه في الحقيقة يخزّن الدهون. وعندما يصعب العثور على الطعام، يحوّل جسم الجمل هذه الدهون إلى طاقة. كما أن الإبل تفقد القليل جدًا من الماء: فأنوفها تلتقط الرطوبة من أنفاسها، ولا تتعرّق إلا عندما تشتد حرارة أجسامها."),
+          q: T("Which sentence does the passage support?", "أي جملة يدعمها النص؟"),
+          o: [T("Camels save water in more than one way.", "الإبل تحافظ على الماء بأكثر من طريقة."), T("The hump is a store of water.", "السنام مخزن للماء."), T("Camels sweat all day to stay cool.", "الإبل تتعرّق طوال اليوم لتبقى باردة."), T("Camels never need food.", "الإبل لا تحتاج إلى الطعام أبدًا.")], a: 0,
+          x: T("The passage gives two ways camels keep water: their noses catch wetness from their breath, and they sweat only when very hot. It says the hump stores fat, not water, and it says camels sweat only sometimes.", "يذكر النص طريقتين تحافظ بهما الإبل على الماء: أنوفها تلتقط الرطوبة من أنفاسها، ولا تتعرّق إلا عند اشتداد الحرارة. ويقول النص إن السنام يخزّن الدهون لا الماء، وإن الإبل تتعرّق أحيانًا فقط.") },
+        { s: 0, q: T("The old bridge had become so “frangle” that the engineers closed it before it could fall down. This means that “frangle” is most likely:", "أصبح الجسر القديم «فرانجِل» جدًا، فأغلقه المهندسون قبل أن ينهار. هذا يعني أن «فرانجِل» على الأرجح:"),
+          o: [T("new", "جديد"), T("wide", "عريض"), T("beautiful", "جميل"), T("weak", "ضعيف")], a: 3,
+          x: T("“Frangle” is a made-up word. The clues: the bridge was old, it was closed, and it might fall down. A bridge that might fall is weak.", "«فرانجِل» كلمة غير حقيقية. القرائن: الجسر قديم، وأُغلق، وقد ينهار. والجسر الذي قد ينهار جسر ضعيف.") },
+
+        { s: 1, q: T("What number comes next?  3, 6, 11, 18, 27, …", "ما العدد التالي؟  3، 6، 11، 18، 27، …"),
+          o: [T("36", "36"), T("38", "38"), T("39", "39"), T("40", "40")], a: 1,
+          x: T("Look at the gaps: +3, +5, +7, +9. The gaps grow by 2, so the next gap is +11. 27 + 11 = 38.", "انظر إلى الفروق: +3، +5، +7، +9. الفروق تزيد 2 كل مرة، فالفرق التالي +11. 27 + 11 = 38.") },
+        { s: 1, q: T("150 students are going on a school trip. Each bus can carry 40 students. What is the smallest number of buses they need?", "سيذهب 150 طالبًا في رحلة مدرسية. كل حافلة تتسع لـ 40 طالبًا. ما أقل عدد من الحافلات يحتاجون إليه؟"),
+          o: [T("3", "3"), T("3.75", "3.75"), T("4", "4"), T("5", "5")], a: 2,
+          x: T("150 ÷ 40 = 3.75. Three buses carry only 120 students, so 30 students would stay behind. You cannot hire part of a bus, so you need 4 buses.", "150 ÷ 40 = 3.75. ثلاث حافلات تحمل 120 طالبًا فقط، فيبقى 30 طالبًا. ولا يمكن استئجار جزء من حافلة، لذلك نحتاج إلى 4 حافلات.") },
+        { s: 1, q: T("This shape is turned half a turn (180°). Which picture shows the result?", "إذا دار هذا الشكل نصف دورة (180°)، فأي صورة تُظهر النتيجة؟"), fig: F.rotC, pics: true,
+          o: [shOpt(flipH(SH_C)), shOpt(rotCW(SH_C)), shOpt(flipV(SH_C)), shOpt(rotCW(rotCW(SH_C)))], a: 3,
+          x: T("A half turn moves every square to the opposite side: the black square at the top left goes to the bottom right. The outline of this shape looks the same after a half turn, so follow the black square.", "نصف الدورة ينقل كل مربع إلى الجهة المقابلة: المربع الأسود في أعلى اليسار ينتقل إلى أسفل اليمين. حدود هذا الشكل تبقى كما هي بعد نصف دورة، لذلك تتبّع المربع الأسود.") },
+        { s: 1, q: T("How many cubes are in this stack? (Hidden cubes hold up the cubes you can see.)", "كم مكعبًا في هذا المجسم؟ (المكعبات المخفية هي التي تحمل المكعبات الظاهرة.)"), fig: F.isoC,
+          o: [T("7", "7"), T("8", "8"), T("9", "9"), T("10", "10")], a: 2,
+          x: T("You can see 6 cubes: 3 on the top layer and 3 on the bottom layer. Each top cube must stand on a hidden cube under it, so there are 3 more. 6 + 3 = 9.", "ترى 6 مكعبات: 3 في الطبقة العليا و3 في الطبقة السفلى. وكل مكعب في الأعلى لا بد أن يقف على مكعب مخفي تحته، فهذه 3 مكعبات أخرى. 6 + 3 = 9.") },
+
+        { s: 2, q: T("Two wheels are joined by a belt that crosses in the middle, like the number 8. Wheel A turns clockwise. Which way does wheel B turn?", "عجلتان يربطهما سير متقاطع في المنتصف مثل الرقم 8. العجلة أ تدور مع اتجاه عقارب الساعة. في أي اتجاه تدور العجلة ب؟"),
+          o: [CW, ACW, T("It does not move", "لا تتحرك"), T("It changes direction all the time", "تغيّر اتجاهها باستمرار")], a: 1,
+          x: T("A straight belt makes both wheels turn the same way. A crossed belt (like an 8) swaps the direction, so wheel B turns anticlockwise.", "السير المستقيم يجعل العجلتين تدوران في الاتجاه نفسه. أما السير المتقاطع (مثل الرقم 8) فيعكس الاتجاه، لذلك تدور العجلة ب عكس عقارب الساعة.") },
+        { s: 2, q: T("Sami must get a heavy box onto a truck. He can lift it straight up, or push it up a long, gentle ramp to the same height. Which is true?", "يريد سامي أن يضع صندوقًا ثقيلًا على شاحنة. يمكنه أن يرفعه مباشرة إلى الأعلى، أو أن يدفعه على منحدر طويل خفيف الميل إلى الارتفاع نفسه. أي العبارات صحيحة؟"),
+          o: [T("Lifting it straight up needs less force.", "الرفع المباشر يحتاج إلى قوة أقل."), T("Both ways need exactly the same force.", "الطريقتان تحتاجان إلى القوة نفسها تمامًا."), T("The ramp needs less force, but the box moves a longer distance.", "المنحدر يحتاج إلى قوة أقل، لكن الصندوق يقطع مسافة أطول."), T("The ramp makes the box lighter.", "المنحدر يجعل الصندوق أخف وزنًا.")], a: 2,
+          x: T("A ramp is a simple machine: you push with less force, but over a longer distance. The box does not get lighter; its weight stays the same.", "المنحدر آلة بسيطة: تدفع بقوة أقل، لكن لمسافة أطول. والصندوق لا يصبح أخف، فوزنه يبقى كما هو.") },
+        { s: 2, q: T("Ice cubes float in a glass of water. Why?", "تطفو مكعبات الثلج في كوب الماء. لماذا؟"),
+          o: [T("Ice takes up more space than the same amount of water, so it is less dense.", "الثلج يشغل حيزًا أكبر من الكمية نفسها من الماء، فكثافته أقل."), T("Ice is colder than water.", "الثلج أبرد من الماء."), T("Water pushes everything up to the top.", "الماء يدفع كل شيء إلى الأعلى."), T("Ice is made of a different material from water.", "الثلج مصنوع من مادة مختلفة عن الماء.")], a: 0,
+          x: T("When water freezes, it spreads out and takes up more space. The same weight in more space means it is less dense than water, so it floats. Being cold is not the reason: cold stones still sink.", "عندما يتجمد الماء يتمدد ويشغل حيزًا أكبر. الوزن نفسه في حيز أكبر يعني كثافة أقل من الماء، فيطفو. والبرودة ليست السبب: فالحجر البارد يغوص.") },
+        { s: 2, q: T("A plant's height is measured each week: week 1: 2 cm, week 2: 4 cm, week 3: 8 cm, week 4: 16 cm. If this pattern continues, how tall will it be in week 5?", "قيس طول نبتة كل أسبوع: الأسبوع 1: 2 سم، الأسبوع 2: 4 سم، الأسبوع 3: 8 سم، الأسبوع 4: 16 سم. إذا استمر هذا النمط، فكم سيكون طولها في الأسبوع 5؟"),
+          o: [T("20 cm", "20 سم"), T("24 cm", "24 سم"), T("18 cm", "18 سم"), T("32 cm", "32 سم")], a: 3,
+          x: T("The height doubles every week: 2, 4, 8, 16. Double 16 is 32. Adding 4 or 8 does not fit: the gaps are 2, 4, 8, so they double too.", "الطول يتضاعف كل أسبوع: 2، 4، 8، 16. وضعف 16 هو 32. إضافة 4 أو 8 لا تناسب النمط: الفروق 2، 4، 8 وهي تتضاعف أيضًا.") },
+
+        { s: 3, q: T("In a code, each letter has the number of its place in the alphabet (A = 1, B = 2, … Z = 26). " + eq("CAT = 3 + 1 + 20 = 24") + ". What is DOG?", "في شفرة، لكل حرف إنجليزي رقم ترتيبه في الأبجدية (A = 1، B = 2، … Z = 26). " + eq("CAT = 3 + 1 + 20 = 24") + ". ما قيمة DOG؟"),
+          o: [T("24", "24"), T("25", "25"), T("26", "26"), T("27", "27")], a: 2,
+          x: T("D is the 4th letter, O is the 15th, G is the 7th. 4 + 15 + 7 = 26.", "D هو الحرف الرابع، وO الخامس عشر، وG السابع. 4 + 15 + 7 = 26.") },
+        { s: 3, q: T("Which picture is missing?", "ما الصورة الناقصة؟"), fig: F.latinC, pics: true,
+          o: [groupOpt("c", 2), groupOpt("c", 1), groupOpt("s", 1), groupOpt("t", 1)], a: 1,
+          x: T("Each row and each column has one triangle group, one circle group and one square group, with 1, 2 and 3 shapes. The last row is missing the circles, and the last column is missing the number 1. So the answer is one circle.", "في كل صف وكل عمود مجموعة مثلثات ومجموعة دوائر ومجموعة مربعات، بعدد 1 و2 و3. الصف الأخير ينقصه الدوائر، والعمود الأخير ينقصه العدد 1. إذن الإجابة دائرة واحدة.") },
+        { s: 3, q: T("All the boys in the chess club wear glasses. Saad wears glasses. Which sentence MUST be true?", "كل الأولاد في نادي الشطرنج يلبسون نظارات. سعد يلبس نظارة. أي جملة صحيحة بالتأكيد؟"),
+          o: [T("Saad is in the chess club.", "سعد في نادي الشطرنج."), T("Saad is not in the chess club.", "سعد ليس في نادي الشطرنج."), T("Everyone who wears glasses plays chess.", "كل من يلبس نظارة يلعب الشطرنج."), T("We cannot tell if Saad is in the chess club.", "لا يمكننا أن نعرف إن كان سعد في نادي الشطرنج.")], a: 3,
+          x: T("The rule says club members wear glasses. It does not say that everyone with glasses is in the club. Many boys wear glasses, so Saad may or may not be in the club.", "القاعدة تقول إن أعضاء النادي يلبسون نظارات، لكنها لا تقول إن كل من يلبس نظارة عضو في النادي. كثير من الأولاد يلبسون نظارات، لذلك قد يكون سعد في النادي وقد لا يكون.") },
+        { s: 3, q: T("A clock gains 2 minutes every hour. It is set to the right time at 8:00 in the morning. What time does it show when the real time is 2:00 in the afternoon?", "ساعة تتقدّم دقيقتين كل ساعة. ضُبطت على الوقت الصحيح عند الساعة 8:00 صباحًا. ماذا ستُظهر عندما يكون الوقت الحقيقي 2:00 ظهرًا؟"),
+          o: [T("2:06", "2:06"), T("2:12", "2:12"), T("2:10", "2:10"), T("1:48", "1:48")], a: 1,
+          x: T("From 8:00 to 2:00 is 6 hours. The clock gains 2 minutes each hour: 6 × 2 = 12 minutes. It is ahead, so it shows 2:12.", "من 8:00 إلى 2:00 ست ساعات. الساعة تتقدم دقيقتين كل ساعة: 6 × 2 = 12 دقيقة. وهي متقدّمة، فتُظهر 2:12.") }
+      ],
+      D: [
+        { s: 0, q: T(PAIR.en + "<br>" + bold("PILOT : AIRPLANE"), PAIR.ar + "<br>" + bold("طيّار : طائرة")),
+          o: [T("passenger : train", "راكب : قطار"), T("mechanic : car", "ميكانيكي : سيارة"), T("captain : ship", "قبطان : سفينة"), T("driver : road", "سائق : طريق")], a: 2,
+          x: T("A pilot steers an airplane, and a captain steers a ship. The link is: the person who controls a vehicle. A passenger rides but does not control; a mechanic repairs a car; a road is not a vehicle.", "الطيار يقود الطائرة، والقبطان يقود السفينة. العلاقة هي: الشخص الذي يقود المركبة. الراكب يركب ولا يقود، والميكانيكي يصلح السيارة، والطريق ليس مركبة.") },
+        { s: 0, q: T(SEQ.en + "<br>" + seqQ("MINUTE – HOUR – DAY", "CENTIMETRE – ……… – KILOMETRE"), SEQ.ar + "<br>" + seqQ("دقيقة – ساعة – يوم", "سنتيمتر – ……… – كيلومتر")),
+          o: [T("metre", "متر"), T("ruler", "مسطرة"), T("millimetre", "مليمتر"), T("length", "طول")], a: 0,
+          x: T("Above the line, units of time get bigger: minute, hour, day. Below the line, units of length get bigger: centimetre, metre, kilometre. A millimetre is smaller than a centimetre, so it does not fit in the middle.", "فوق الخط وحدات زمن تكبر: دقيقة، ساعة، يوم. وتحت الخط وحدات طول تكبر: سنتيمتر، متر، كيلومتر. أما المليمتر فأصغر من السنتيمتر، فلا يناسب الوسط.") },
+        { s: 0, p: T("Coral reefs look like colourful rocks, but they are built by tiny animals called polyps. Each polyp builds a hard cup around its soft body. Over hundreds of years, millions of these cups join together and make a reef. Reefs give food and shelter to many kinds of fish. When the sea becomes too warm, the polyps lose the tiny plants that live inside them and feed them, and the reef turns white.",
+            "تبدو الشعاب المرجانية مثل صخور ملونة، لكنها من صنع حيوانات صغيرة جدًا تُسمّى البوليبات. يبني كل بوليب كوبًا صلبًا حول جسمه الطري. وعلى مدى مئات السنين تتجمع ملايين هذه الأكواب وتكوّن شعابًا. وتوفّر الشعاب الغذاء والمأوى لأنواع كثيرة من الأسماك. وعندما يصبح البحر دافئًا أكثر من اللازم، تفقد البوليبات النباتات الصغيرة التي تعيش داخلها وتغذّيها، فتتحول الشعاب إلى اللون الأبيض."),
+          q: T("What is the main idea of the passage?", "ما الفكرة الرئيسة في النص؟"),
+          o: [T("Coral reefs are made of rocks.", "الشعاب المرجانية مصنوعة من الصخور."), T("Coral reefs are built by tiny animals and are home to many sea creatures.", "الشعاب المرجانية تبنيها حيوانات صغيرة، وهي موطن لكثير من الكائنات البحرية."), T("Warm water is good for coral reefs.", "الماء الدافئ مفيد للشعاب المرجانية."), T("Fish build coral reefs.", "الأسماك تبني الشعاب المرجانية.")], a: 1,
+          x: T("The whole passage is about who builds reefs (polyps) and why they matter (food and shelter for fish). The other choices are wrong: reefs only look like rocks, warm water harms them, and polyps, not fish, build them.", "النص كله يتحدث عمّن يبني الشعاب (البوليبات) ولماذا هي مهمة (غذاء ومأوى للأسماك). والاختيارات الأخرى خاطئة: الشعاب تشبه الصخور فقط، والماء الدافئ يضرها، والبوليبات لا الأسماك هي التي تبنيها.") },
+        { s: 0, q: T("Choose the word that means the OPPOSITE of " + bold("ANCIENT") + ".", "اختر الكلمة التي تعني عكس كلمة " + bold("قديم جدًا (عريق)") + "."),
+          o: [T("old", "عتيق"), T("huge", "ضخم"), T("famous", "مشهور"), T("modern", "حديث")], a: 3,
+          x: T("Ancient means very old. Its opposite is modern (new, of today). “Old” means almost the same as ancient, so it is a trap.", "كلمة «قديم جدًا» عكسها «حديث». أما «عتيق» فمعناها قريب من «قديم»، فهي فخ.") },
+
+        { s: 1, q: T("What number comes next?  2, 5, 11, 23, 47, …", "ما العدد التالي؟  2، 5، 11، 23، 47، …"),
+          o: [T("94", "94"), T("71", "71"), T("96", "96"), T("95", "95")], a: 3,
+          x: T("Each number is doubled, then 1 is added: 2 × 2 + 1 = 5, 5 × 2 + 1 = 11, 11 × 2 + 1 = 23, 23 × 2 + 1 = 47. So 47 × 2 + 1 = 95.", "كل عدد يُضاعف ثم يُضاف إليه 1: 2 × 2 + 1 = 5، و5 × 2 + 1 = 11، و11 × 2 + 1 = 23، و23 × 2 + 1 = 47. إذن 47 × 2 + 1 = 95.") },
+        { s: 1, q: T("Ali is 4 years older than Omar. In 3 years, their ages will add up to 30. How old is Omar now?", "علي أكبر من عمر بـ 4 سنوات. بعد 3 سنوات سيكون مجموع عمريهما 30 سنة. كم عمر عمر الآن؟"),
+          o: [T("10", "10"), T("11", "11"), T("12", "12"), T("13", "13")], a: 0,
+          x: T("In 3 years, each boy is 3 years older, so the sum grows by 6. Now their ages add up to 30 − 6 = 24. Omar + (Omar + 4) = 24, so 2 × Omar = 20 and Omar is 10. Check: 10 and 14 now; 13 and 17 in 3 years; 13 + 17 = 30.", "بعد 3 سنوات يكبر كل منهما 3 سنوات، فيزيد المجموع 6. إذن مجموع عمريهما الآن 30 − 6 = 24. عمر + (عمر + 4) = 24، إذن 2 × عمر = 20، وعمر عمره 10. تحقّق: الآن 10 و14، وبعد 3 سنوات 13 و17، و13 + 17 = 30.") },
+        { s: 1, q: T("Which of these can NOT be folded to make a cube?", "أي من هذه الشبكات لا يمكن طيّها لتكوين مكعب؟"), pics: true,
+          o: [netOpt([[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]]), netOpt([[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [3, 2]]), netOpt([[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1]]), netOpt([[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]])], a: 2,
+          x: T("Net C has four squares in a 2 × 2 block. Those four squares would fold onto each other around one corner, so the cube cannot close. A cube net never has a 2 × 2 block.", "الشبكة ج فيها أربعة مربعات على شكل مربع كبير 2 × 2. هذه المربعات الأربعة ستتراكب حول زاوية واحدة، فلا يُغلق المكعب. شبكة المكعب لا يكون فيها أبدًا مربع 2 × 2.") },
+        { s: 1, q: T("Which picture shows the same shape, only turned (not flipped)?", "أي صورة هي نفس الشكل بعد تدويره فقط (وليس قلبه)؟"), fig: F.rotD, pics: true,
+          o: [shOpt(flipH(SH_D)), shOpt(flipV(SH_D)), shOpt(rotCW(flipH(SH_D))), shOpt(rotCW(SH_D))], a: 3,
+          x: T("Turn the picture a quarter turn clockwise in your head: the black square moves with the shape. The other pictures are mirror images (flipped), so they cannot be made by turning.", "أدر الشكل في ذهنك ربع دورة مع عقارب الساعة: المربع الأسود يتحرك مع الشكل. أما الصور الأخرى فهي صور مقلوبة (معكوسة كالمرآة)، ولا يمكن الوصول إليها بالتدوير.") },
+
+        { s: 2, q: T("On a balance board, a 40 kg box sits 1.5 m from the middle. How far from the middle, on the other side, must a 30 kg box sit to balance it?", "على لوح متوازن، صندوق وزنه 40 كجم على بُعد 1.5 م من المنتصف. على أي بُعد من المنتصف، في الجهة الأخرى، يجب أن يوضع صندوق وزنه 30 كجم ليتوازن اللوح؟"),
+          o: [T("1 m", "1 م"), T("1.5 m", "1.5 م"), T("2 m", "2 م"), T("2.5 m", "2.5 م")], a: 2,
+          x: T("The board balances when weight × distance is the same on both sides. Left: 40 × 1.5 = 60. Right: 30 × ? = 60, so ? = 2 m. The lighter box must sit farther out.", "يتوازن اللوح عندما يتساوى حاصل ضرب الوزن في المسافة على الجانبين. اليسار: 40 × 1.5 = 60. اليمين: 30 × ؟ = 60، إذن ؟ = 2 م. الصندوق الأخف يجب أن يكون أبعد.") },
+        { s: 2, q: T("At what time of day is your shadow the shortest?", "في أي وقت من النهار يكون ظلك أقصر ما يمكن؟"),
+          o: [T("Early in the morning", "في الصباح الباكر"), T("Around noon", "قرب الظهر"), T("Late in the afternoon", "في آخر العصر"), T("It is the same all day", "يبقى كما هو طوال اليوم")], a: 1,
+          x: T("Around noon the Sun is highest in the sky, so the light comes from almost straight above and the shadow is short. In the morning and evening the Sun is low, so shadows are long.", "قرب الظهر تكون الشمس في أعلى السماء، فيأتي الضوء من فوقك تقريبًا ويكون الظل قصيرًا. وفي الصباح والمساء تكون الشمس منخفضة، فتطول الظلال.") },
+        { s: 2, q: T("In a storm, we see the lightning before we hear the thunder. Why?", "في العاصفة نرى البرق قبل أن نسمع الرعد. لماذا؟"),
+          o: [T("Thunder happens later than lightning.", "الرعد يحدث بعد البرق."), T("Our eyes work faster than our ears.", "عيوننا تعمل أسرع من آذاننا."), T("Light travels much faster than sound.", "الضوء ينتقل أسرع بكثير من الصوت."), T("Sound cannot travel through clouds.", "الصوت لا ينتقل عبر الغيوم.")], a: 2,
+          x: T("Lightning and thunder happen at the same moment. Light reaches us almost at once, but sound is much slower (about 1 km in 3 seconds), so the thunder arrives later.", "البرق والرعد يحدثان في اللحظة نفسها. يصلنا الضوء فورًا تقريبًا، أما الصوت فأبطأ بكثير (نحو 1 كم في 3 ثوانٍ)، لذلك يصل الرعد متأخرًا.") },
+        { s: 2, q: T("Five gears are in a row. Each gear touches the next one. The first gear turns clockwise. Which way does the fifth gear turn?", "خمسة تروس في صف واحد، كل ترس يلامس الذي بعده. الترس الأول يدور مع اتجاه عقارب الساعة. في أي اتجاه يدور الترس الخامس؟"),
+          o: [CW, ACW, T("It does not move", "لا يتحرك"), T("It changes direction all the time", "يغيّر اتجاهه باستمرار")], a: 0,
+          x: T("Touching gears turn opposite ways, so the direction swaps at each gear: 1st clockwise, 2nd anticlockwise, 3rd clockwise, 4th anticlockwise, 5th clockwise. Odd-numbered gears turn like the first one.", "الترسان المتلامسان يدوران في اتجاهين متعاكسين، فيتبدّل الاتجاه عند كل ترس: الأول مع العقارب، والثاني عكسها، والثالث معها، والرابع عكسها، والخامس معها. التروس ذات الأرقام الفردية تدور مثل الأول.") },
+
+        { s: 3, q: T(eq("▲ + ▲ = ●") + " and " + eq("● + ▲ = 12") + ". What is ●?", eq("▲ + ▲ = ●") + " و " + eq("● + ▲ = 12") + ". ما قيمة ●؟"),
+          o: [T("4", "4"), T("6", "6"), T("8", "8"), T("12", "12")], a: 2,
+          x: T("● is the same as ▲ + ▲, so ● + ▲ is three ▲ = 12. So ▲ = 4 and ● = 4 + 4 = 8. Check: 8 + 4 = 12.", "● تساوي ▲ + ▲، إذن ● + ▲ تساوي ثلاثة ▲ = 12. فـ ▲ = 4، و● = 4 + 4 = 8. تحقّق: 8 + 4 = 12.") },
+        { s: 3, q: T("What comes next in the pattern?", "ما الشكل التالي في النمط؟"), fig: F.arrowSeqD, pics: true,
+          o: [arrowOpt(45, "w"), arrowOpt(90, "b"), arrowOpt(315, "b"), arrowOpt(45, "b")], a: 3,
+          x: T("Two things change. The arrow turns 135° clockwise each time (three eighths of a full turn): up, then down-right, then left, then up-right. The colour goes white, black, white, so next is black.", "يتغيّر شيئان: السهم يدور 135° مع عقارب الساعة كل مرة (ثلاثة أثمان دورة كاملة): أعلى، ثم أسفل اليمين، ثم اليسار، ثم أعلى اليمين. واللون أبيض، أسود، أبيض، فالتالي أسود.") },
+        { s: 3, q: T("Five boys ran a race. Majed finished first. Ali finished before Badr. Saad finished after Badr but before Fahd. Who finished last?", "خمسة أولاد تسابقوا. ماجد وصل أولًا. علي وصل قبل بدر. سعد وصل بعد بدر وقبل فهد. من وصل أخيرًا؟"),
+          o: [T("Saad", "سعد"), T("Fahd", "فهد"), T("Badr", "بدر"), T("Ali", "علي")], a: 1,
+          x: T("Majed is 1st. Ali is before Badr, and Badr is before Saad, who is before Fahd. So the order is Majed, Ali, Badr, Saad, Fahd. Fahd is last.", "ماجد الأول. علي قبل بدر، وبدر قبل سعد، وسعد قبل فهد. إذن الترتيب: ماجد، علي، بدر، سعد، فهد. فهد هو الأخير.") },
+        { s: 3, q: T("In a code, SUN is written TVO. How is MOON written?", "في شفرة، تُكتب الكلمة SUN هكذا: TVO. كيف تُكتب الكلمة MOON؟"),
+          o: [T("NPPO", "NPPO"), T("LNNM", "LNNM"), T("NPOO", "NPOO"), T("MPPO", "MPPO")], a: 0,
+          x: T("Each letter moves one place forward in the alphabet: S → T, U → V, N → O. So M → N, O → P, O → P, N → O: NPPO.", "كل حرف يتقدم خانة واحدة في الأبجدية: S تصبح T، وU تصبح V، وN تصبح O. إذن M تصبح N، وO تصبح P، وO تصبح P، وN تصبح O: NPPO.") }
       ]
     }
   };
@@ -811,7 +939,9 @@ svg .sym { fill: var(--ink); font: 800 22px var(--body); text-anchor: middle; do
     p.appendChild(pk);
     p.appendChild(el("h3", null, t("testQ")));
     var pt = el("div", "pick");
-    [["A", "tA", "tAs"], ["B", "tB", "tBs"]].forEach(function (o) {
+    var sets = [["A", "tA", "tAs"], ["B", "tB", "tBs"]]; if (S.level === "L2") sets.push(["C", "tC", "tCs"], ["D", "tD", "tDs"]);
+    if (!BANK[S.level][S.set]) S.set = "A";
+    sets.forEach(function (o) {
       var b = btn("choice", "<b>" + t(o[1]) + "</b><span>" + t(o[2]) + "</span>", function () { S.set = o[0]; render(); });
       b.id = "set" + o[0]; b.setAttribute("aria-pressed", S.set === o[0] ? "true" : "false"); pt.appendChild(b);
     });
@@ -872,7 +1002,7 @@ svg .sym { fill: var(--ink); font: 800 22px var(--body); text-anchor: middle; do
   }
   function viewResult(v) {
     var sc = scoreBy(), p = el("section", "panel");
-    p.appendChild(el("p", "eyebrow", t(S.level === "L1" ? "l1" : "l2") + " · " + t(S.set === "A" ? "tA" : "tB")));
+    p.appendChild(el("p", "eyebrow", t(S.level === "L1" ? "l1" : "l2") + " · " + t("t" + S.set)));
     p.appendChild(el("h1", null, t("doneTitle")));
     p.appendChild(el("p", "eyebrow", t("score")));
     p.appendChild(el("div", "big", sc.tot + " / 16"));
@@ -889,7 +1019,7 @@ svg .sym { fill: var(--ink); font: 800 22px var(--body); text-anchor: middle; do
     p.appendChild(el("p", "note", t("timeUsed") + ": " + mmss(used) + " / " + mmss(SEC_TIME * 4)));
     var row = el("div", "row");
     var rb = btn("btn", t("review"), function () { S.phase = "review"; S.rvSec = -1; render(); window.scrollTo(0, 0); }); rb.id = "reviewBtn"; row.appendChild(rb);
-    row.appendChild(btn("btn alt", t("other"), function () { S.set = S.set === "A" ? "B" : "A"; S.phase = "start"; render(); window.scrollTo(0, 0); }));
+    row.appendChild(btn("btn alt", t("other"), function () { var ks = Object.keys(BANK[S.level]); S.set = ks[(ks.indexOf(S.set) + 1) % ks.length]; S.phase = "start"; render(); window.scrollTo(0, 0); }));
     row.appendChild(btn("btn alt", t("again"), function () { S.phase = "start"; render(); window.scrollTo(0, 0); }));
     p.appendChild(row);
     var par = el("div", "parent"); par.appendChild(el("b", null, t("parents"))); par.appendChild(el("p", "note", t("parentsText"))); p.appendChild(par);
